@@ -1,0 +1,3 @@
+fonttools[woff]==4.67.0
+numpy==2.5.4
+skia-python==144.0.post2

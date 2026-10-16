@@ -1,14 +1,29 @@
 ---
-const year = new Date().getFullYear();
+import { SOURCE_REPO } from '../site';
+
+const built = new Date();
+const year = built.getFullYear();
+const updated = built.toLocaleDateString('en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'America/Los_Angeles',
+});
 ---
 
 <footer class="footer">
   <div class="footer-inner">
-    <p class="footer-copy">&copy; {year} Zain Haq</p>
+    <p class="footer-copy">
+      &copy; {year} Zain Haq<br />
+      Updated {updated}
+    </p>
     <p class="footer-colophon">
-      Set in Fraunces, Atkinson Hyperlegible Next, and JetBrains Mono, all self-hosted. Built
-      with Astro on GitHub Pages. No cookies, no trackers. <a href="/llms.txt">llms.txt</a> for
-      the machines.
+      Set in Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, typefaces the Braille
+      Institute commissioned for readers with low vision. The layout borrows from Information
+      Mapping: each block of content carries its label in the margin. Built with Astro from
+      Markdown files and published on GitHub Pages; the <a href={SOURCE_REPO}>source is on GitHub</a>.
+      No cookies, no trackers.
+      <a href="/llms.txt">llms.txt</a> for the machines.
     </p>
   </div>
 </footer>

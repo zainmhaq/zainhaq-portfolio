@@ -1,9 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage, Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import SampleCard from '../components/SampleCard.astro';
+import SampleRow from '../components/SampleRow.astro';
+import { CONTACT, displayUrl } from '../site';
+import portrait from '../assets/zain-haq.jpg';
 
 const TOOL_POST_ID = 'ai-documentation-quality-scoring-tool-social-post';
 
@@ -13,262 +16,318 @@ const toolPost = samples.find((s) => s.id === TOOL_POST_ID);
 
 const readingMinutes = (body: string | undefined) =>
   Math.max(1, Math.round((body ?? '').trim().split(/\s+/).length / 220));
+
+// A plain JPEG of the portrait for the structured data below.
+const portraitJpeg = await getImage({ src: portrait, width: 412, format: 'jpg' });
+
+// Structured data so search engines and AI agents can tie this site to the
+// same person's other profiles. https://schema.org/ProfilePage
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Zain Haq',
+    jobTitle: 'Technical Writer',
+    worksFor: { '@type': 'Organization', name: 'Amazon' },
+    url: new URL('/', Astro.site).href,
+    email: `mailto:${CONTACT.email}`,
+    image: new URL(portraitJpeg.src, Astro.site).href,
+    sameAs: [CONTACT.linkedin, CONTACT.github],
+  },
+};
 ---
 
 <Layout
   title="Zain Haq · Technical Writer"
-  description="Zain Haq is a technical writer at Amazon Supply Chain Services. He writes API documentation and developer guides, and he builds AI tools that keep documentation accurate for readers and AI agents."
+  description="Zain Haq is a technical writer at Amazon. He writes API documentation and developer guides, and he builds AI tools that keep documentation accurate for readers and AI agents."
   path="/"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(profile)} />
   <Nav />
 
-  <main id="main">
-    <!-- Hero -->
-    <header id="top" class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="hero-kicker">Technical writer · Seattle, WA</p>
-          <h1 class="hero-title">
-            Developer docs people trust <em>and machines can use.</em>
-          </h1>
-          <p class="hero-sub">
-            I'm Zain Haq, a technical writer at Amazon Supply Chain Services. I've documented
-            APIs, developer tools, and cloud platforms for more than seven years. I also build
-            AI tools that keep documentation accurate, because a growing share of
-            documentation's readers are now AI agents that act on what the page says.
-          </p>
-          <div class="hero-actions">
-            <a href="#work" class="button button-primary">Read my work</a>
-            <a href="#approach" class="button">How I work</a>
-          </div>
-        </div>
-        <aside class="hero-file" aria-label="Profile summary">
-          <div class="hero-file-tab">zain-haq.md</div>
-          <pre class="hero-file-body"><code
->---
-role:      technical writer
-employer:  amazon · supply chain services
-previously: h2o.ai · 5 yrs, docs platform lead
-focus:
-  - api documentation
-  - developer guides
-  - ai tools for docs quality
-writes_for: [humans, agents]
-status:    open to interesting problems
----</code></pre>
-        </aside>
+  <main id="main" class="page">
+    <!-- Title block -->
+    <header class="intro">
+      <h1 class="intro-title">Zain Haq</h1>
+      <div class="block-grid">
+        <p class="intro-byline">
+          <span class="intro-role">Technical Writer</span><br />
+          Amazon<br />
+          Seattle, WA
+        </p>
+        <p class="intro-text">
+          I write API documentation and developer guides, and I build tools that check
+          documentation for accuracy. I've documented APIs, developer tools, and cloud platforms
+          for more than seven years. I work docs-as-code, because documentation is part of the
+          product and should ship with it. A growing share of documentation's readers are now AI
+          agents that act on what the page says, so I write for them too.
+        </p>
       </div>
     </header>
 
     <!-- Writing samples -->
-    <section id="work" class="section">
-      <div class="section-inner">
-        <p class="section-kicker"><span class="section-num">01</span> Selected work</p>
-        <h2 class="section-title">Writing samples</h2>
-        <p class="section-lede">
+    <section id="work" class="block block-grid" aria-labelledby="work-label">
+      <h2 id="work-label" class="block-label">Writing samples</h2>
+      <div class="block-body">
+        <p class="block-lede">
           These are published documents, recreated with fictional product names. You can read
           each sample in the browser, download it as a PDF, or fetch it as
           <a href="/llms.txt">raw Markdown</a>.
         </p>
-        <div class="samples-grid">
-          {
-            docSamples.map((sample) => (
-              <SampleCard
-                href={`/work/${sample.id}/`}
-                title={sample.data.title}
-                docType={sample.data.docType}
-                summary={sample.data.summary}
-                audience={sample.data.audience}
-                minutes={readingMinutes(sample.body)}
-                pdf={sample.data.pdf}
-              />
-            ))
-          }
-        </div>
+        <table class="samples">
+          <thead>
+            <tr>
+              <th scope="col">Document</th>
+              <th scope="col">Type</th>
+              <th scope="col">Audience</th>
+              <th scope="col" class="sample-length">Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              docSamples.map((sample) => (
+                <SampleRow
+                  href={`/work/${sample.id}/`}
+                  mdHref={`/work/${sample.id}.md`}
+                  title={sample.data.title}
+                  docType={sample.data.docType}
+                  summary={sample.data.summary}
+                  audience={sample.data.audience}
+                  minutes={readingMinutes(sample.body)}
+                  pdf={sample.data.pdf}
+                />
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </section>
 
     <!-- Featured project -->
-    <section id="project" class="section section-feature">
-      <div class="section-inner">
-        <p class="section-kicker"><span class="section-num">02</span> Featured project</p>
-        <h2 class="section-title">AI-powered documentation quality scoring</h2>
-        <div class="feature-grid">
-          <div class="feature-copy">
-            <p>
-              AI helps teams produce more documentation, and more drafts mean more small
-              errors for reviewers to catch. At Amazon, I built a VS Code extension that
-              scores a documentation draft out of 5. The score combines editorial quality
-              with technical accuracy checks against approved source material. A companion
-              CLI scores web pages and Word documents in batches, so a team can measure
-              quality across its entire library.
-            </p>
-            <p>
-              The tool gives reviewers a better starting point rather than replacing peer
-              review. I calibrated it against documents I had already reviewed by hand and
-              adjusted the scoring until its feedback matched what a strong reviewer would
-              flag. To control costs, it reserves Claude for the checks that need judgment
-              and leaves the rest to rule-based checks. I built it around the team's review
-              process rather than my own habits.
-            </p>
-            {
-              toolPost && (
-                <a href={`/work/${toolPost.id}/`} class="feature-link">
-                  Read the public write-up <span aria-hidden="true">&rarr;</span>
-                </a>
-              )
-            }
-          </div>
-          <dl class="feature-spec">
-            <div class="spec-row">
-              <dt>Form factor</dt>
-              <dd>VS Code extension + CLI</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Model</dt>
-              <dd>Claude Sonnet, used selectively</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Output</dt>
-              <dd>Score out of 5, with the issues behind it</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Calibration</dt>
-              <dd>Tuned against hand-reviewed documents</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Philosophy</dt>
-              <dd>Human in the loop. AI assists review; writers decide.</dd>
-            </div>
-          </dl>
+    <section id="project" class="block block-grid" aria-labelledby="project-label">
+      <h2 id="project-label" class="block-label">Featured project</h2>
+      <div class="block-body">
+        <h3 class="project-title">AI-powered documentation quality scoring</h3>
+        <div class="project-copy">
+          <p>
+            AI helps teams produce more documentation, and more drafts mean more small errors for
+            reviewers to catch. At Amazon, I built a VS Code extension that scores a
+            documentation draft out of 5. The score combines editorial quality with technical
+            accuracy checks against approved source material. A companion CLI scores web pages
+            and Word documents in batches, so a team can measure quality across its entire
+            library.
+          </p>
+          <p>
+            The tool gives reviewers a better starting point rather than replacing peer review. I
+            calibrated it against documents I had already reviewed by hand and adjusted the
+            scoring until its feedback matched what a strong reviewer would flag. To control
+            costs, it reserves Claude for the checks that need judgment and leaves the rest to
+            rule-based checks. I built it around the team's review process rather than my own
+            habits.
+          </p>
         </div>
+        <dl class="spec">
+          <div class="spec-row">
+            <dt>Form factor</dt>
+            <dd>VS Code extension and CLI</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Model</dt>
+            <dd>Claude Sonnet, used selectively</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Output</dt>
+            <dd>Score out of 5, with the issues behind it</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Calibration</dt>
+            <dd>Tuned against hand-reviewed documents</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Philosophy</dt>
+            <dd>Human in the loop. AI assists review; writers decide.</dd>
+          </div>
+        </dl>
+        {
+          toolPost && (
+            <p class="project-link">
+              <a href={`/work/${toolPost.id}/`}>Read the public write-up about this tool</a>
+            </p>
+          )
+        }
       </div>
     </section>
 
     <!-- Approach -->
-    <section id="approach" class="section">
-      <div class="section-inner">
-        <p class="section-kicker"><span class="section-num">03</span> Approach</p>
-        <h2 class="section-title">How I work</h2>
-        <div class="approach-grid">
-          <div class="approach-item">
-            <p class="approach-num">01</p>
-            <h3 class="approach-title">Test first, write second</h3>
-            <p class="approach-desc">
-              I test the product hands-on and read the source code when the spec is
-              ambiguous. A claim doesn't go into the docs until I've seen it work.
-            </p>
-          </div>
-          <div class="approach-item">
-            <p class="approach-num">02</p>
-            <h3 class="approach-title">Docs are code</h3>
-            <p class="approach-desc">
-              Content lives in Git and ships through review and CI, like the product it
-              documents. At H2O.ai, I owned the publishing pipeline: I led the docs migration
-              to Docusaurus and connected the build to CI/CD. This site works the same way:
-              every sample is a Markdown file that builds into the page you're reading.
-            </p>
-          </div>
-          <div class="approach-item">
-            <p class="approach-num">03</p>
-            <h3 class="approach-title">Write for humans and machines</h3>
-            <p class="approach-desc">
-              Documentation now has two audiences. When terminology stays consistent and
-              headings stay exact, AI agents and retrieval systems surface the right answer
-              for your users. Every sample here has a Markdown twin, and the site publishes
-              <a href="/llms.txt">llms.txt</a>. The same structure makes content work with
-              retrieval-augmented generation (RAG) and Model Context Protocol (MCP) servers.
-            </p>
-          </div>
-          <div class="approach-item">
-            <p class="approach-num">04</p>
-            <h3 class="approach-title">Give AI a map</h3>
-            <p class="approach-desc">
-              A model assembles what already exists. Deciding what's worth building still
-              takes a writer who knows the product and the reader. When a model drafts for
-              me, I expect most of it to be sound, verify it with automatic checks, and
-              review the result the way I'd review a colleague's draft.
-            </p>
-          </div>
+    <section id="approach" class="block block-grid" aria-labelledby="approach-label">
+      <h2 id="approach-label" class="block-label">Approach</h2>
+      <div class="block-body approach">
+        <div class="approach-item">
+          <h3>Test first, write second</h3>
+          <p>
+            I test the product hands-on and read the source code when the spec is ambiguous. A
+            claim doesn't go into the docs until I've seen it work.
+          </p>
+        </div>
+        <div class="approach-item">
+          <h3>Docs are code</h3>
+          <p>
+            Content lives in Git and ships through review and CI, like the product it documents.
+            At H2O.ai, I owned the publishing pipeline: I led the docs migration to Docusaurus
+            and connected the build to CI/CD. This site works the same way: every sample is a
+            Markdown file that builds into the page you're reading.
+          </p>
+        </div>
+        <div class="approach-item">
+          <h3>Write for humans and machines</h3>
+          <p>
+            Documentation now has two audiences. When terminology stays consistent and headings
+            stay exact, AI agents and retrieval systems surface the right answer for your users.
+            Every sample here has a Markdown twin, and the site publishes
+            <a href="/llms.txt">llms.txt</a>. The same structure makes content work with
+            retrieval-augmented generation (RAG) and Model Context Protocol (MCP) servers.
+          </p>
+        </div>
+        <div class="approach-item">
+          <h3>Give AI a map</h3>
+          <p>
+            A model assembles what already exists. Deciding what's worth building still takes a
+            writer who knows the product and the reader. When a model drafts for me, I expect
+            most of it to be sound, verify it with automatic checks, and review the result the
+            way I'd review a colleague's draft.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- About -->
-    <section id="about" class="section section-alt">
-      <div class="section-inner">
-        <p class="section-kicker"><span class="section-num">04</span> Background</p>
-        <h2 class="section-title">About</h2>
-        <div class="about-content">
+    <section id="about" class="block block-grid" aria-labelledby="about-label">
+      <div class="block-rail">
+        <h2 id="about-label" class="block-label">About</h2>
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          widths={[206, 412]}
+          sizes="206px"
+          alt="Zain Haq"
+          loading="lazy"
+          class="about-photo"
+        />
+        <dl class="facts">
           <div>
-            <p class="about-paragraph">
-              I'm a technical writer with more than seven years of experience documenting
-              APIs, developer tools, and cloud infrastructure. The job now has two sides, and
-              I work both: writing the explanations that show how a product fits together,
-              and building the systems that produce and check content with AI. At Amazon, I
-              write documentation for Amazon Supply Chain Services and build tools that
-              improve content quality across the team's docs, including the AI scoring tool
-              featured above.
-            </p>
-            <p class="about-paragraph">
-              Before Amazon, I spent five years at H2O.ai documenting machine learning
-              platforms and running the team's documentation platform. Owning a publishing
-              system end to end, from Git to the published page, still shapes how I write.
-            </p>
-            <p class="about-paragraph">
-              Teams that work with me get direct questions and documentation feedback that
-              engineers can act on. The goal is clear, accurate content organized around how
-              people actually use the product.
-            </p>
+            <dt>Currently</dt>
+            <dd>Technical Writer, Amazon</dd>
           </div>
-          <div class="about-sidebar">
-            <div class="about-block">
-              <p class="about-block-label">Currently</p>
-              <p class="about-block-value">Technical Writer, Amazon<br />Supply Chain Services</p>
-            </div>
-            <div class="about-block">
-              <p class="about-block-label">Previously</p>
-              <p class="about-block-value">Senior Technical Writer, H2O.ai</p>
-            </div>
-            <div class="about-block">
-              <p class="about-block-label">Education</p>
-              <p class="about-block-value">B.A. English Studies,<br />Northern Illinois University</p>
-            </div>
-            <div class="about-block">
-              <p class="about-block-label">Location</p>
-              <p class="about-block-value">Seattle, WA</p>
-            </div>
+          <div>
+            <dt>Previously</dt>
+            <dd>Senior Technical Writer, H2O.ai</dd>
           </div>
-        </div>
+          <div>
+            <dt>Education</dt>
+            <dd>B.A. English Studies, Northern Illinois University</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Seattle, WA</dd>
+          </div>
+        </dl>
+        <p class="facts-more">
+          <a href={CONTACT.resume}>Full resume (PDF)</a>
+        </p>
+      </div>
+      <div class="block-body">
+        <p>
+          I'm a technical writer with more than seven years of experience documenting APIs,
+          developer tools, and cloud infrastructure. The job now has two sides, and I work both:
+          writing the explanations that show how a product fits together, and building the
+          systems that produce and check content with AI. At Amazon, I write documentation for
+          Amazon Supply Chain Services and build tools that improve content quality across the
+          team's docs, including the AI scoring tool featured above.
+        </p>
+        <p>
+          Before Amazon, I spent five years at H2O.ai documenting machine learning platforms and
+          running the team's documentation platform. Owning a publishing system end to end, from
+          Git to the published page, still shapes how I write.
+        </p>
+        <p>
+          Teams that work with me get direct questions and documentation feedback that engineers
+          can act on. The goal is clear, accurate content organized around how people actually
+          use the product.
+        </p>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="section-inner">
-        <p class="section-kicker"><span class="section-num">05</span> Get in touch</p>
-        <h2 class="section-title">Contact</h2>
-        <p class="section-lede">
+    <section id="contact" class="block block-grid" aria-labelledby="contact-label">
+      <h2 id="contact-label" class="block-label">Contact</h2>
+      <div class="block-body">
+        <p class="block-lede">
           Have an interesting documentation problem? I'd like to hear about it.
         </p>
-        <div class="contact-grid">
-          <a href="mailto:zain.m.haq@gmail.com" class="contact-card">
-            <span class="contact-label">Email</span>
-            <span class="contact-value">zain.m.haq@gmail.com</span>
-          </a>
-          <a
-            href="https://linkedin.com/in/zain-haq"
-            class="contact-card"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value">linkedin.com/in/zain-haq</span>
-          </a>
-        </div>
+        <dl class="contact">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <button type="button" class="copy-button" data-copy={CONTACT.email} hidden>
+                Copy
+              </button>
+              <span class="visually-hidden" role="status" data-copy-status></span>
+            </dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer"
+                >{displayUrl(CONTACT.linkedin)}</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              <a href={CONTACT.github} target="_blank" rel="noopener noreferrer"
+                >{displayUrl(CONTACT.github)}</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Resume</dt>
+            <dd>
+              <a href={CONTACT.resume} aria-label="Resume, PDF, one page">PDF, one page</a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  // Copy-to-clipboard for the email address. The button stays hidden unless
+  // the browser can write to the clipboard, so the plain mailto link always works.
+  const button = document.querySelector<HTMLButtonElement>('.copy-button');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (button && status && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+        status.textContent = 'Email address copied.';
+      } catch {
+        button.textContent = 'Copy failed';
+        status.textContent = 'Could not copy. Select the address to copy it instead.';
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.textContent = 'Copy';
+        status.textContent = '';
+      }, 2500);
+    });
+  }
+</script>

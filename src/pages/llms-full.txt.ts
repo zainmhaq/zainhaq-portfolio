@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
   const intro = [
     '# Zain Haq — Technical Writer: all writing samples',
     '',
-    'Portfolio of Zain Haq (zainmhaq.com), technical writer at Amazon Supply Chain Services.',
+    'Portfolio of Zain Haq (zainmhaq.com), technical writer at Amazon.',
     'Writing samples use fictional company and product names; the technical content is',
     'representative of published documentation.',
     '',

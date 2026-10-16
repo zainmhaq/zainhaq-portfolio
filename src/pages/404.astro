@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+// GitHub Pages serves this page for any address that doesn't exist.
+const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="Page not found · Zain Haq"
+  description="There's no page at this address on zainmhaq.com."
+  path="/404.html"
+  noindex
+>
+  <Nav />
+
+  <main id="main" class="page">
+    <header class="doc-header block-grid">
+      <div class="block-rail doc-position">
+        <p>Error 404</p>
+      </div>
+      <div class="block-body">
+        <h1 class="doc-title">Page not found</h1>
+        <p class="doc-lede">
+          There's no page at this address. The page may have moved, or the link may have a typo.
+        </p>
+      </div>
+    </header>
+
+    <section class="block block-grid" aria-labelledby="elsewhere-label">
+      <h2 id="elsewhere-label" class="block-label">Try one of these</h2>
+      <div class="block-body">
+        <ul class="link-list">
+          <li><a href="/">Home page</a></li>
+          {
+            samples.map((sample) => (
+              <li>
+                <a href={`/work/${sample.id}/`}>{sample.data.title}</a>
+              </li>
+            ))
+          }
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

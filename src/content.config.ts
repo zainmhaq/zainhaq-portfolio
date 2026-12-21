@@ -16,4 +16,15 @@ const samples = defineCollection({
   }),
 });
 
-export const collections = { samples };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    purpose: z.string(),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })),
+    note: z.string(),
+  }),
+});
+
+export const collections = { samples, projects };

@@ -1,36 +1,33 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { FIELDS } from '../data/fields';
+import { fieldMarkdown, projectMarkdown, sampleMarkdown } from '../markdown';
+import { DESCRIPTION } from '../site';
 
-// llms-full.txt — the entire portfolio's writing samples in one plain-text file,
-// for agents that prefer a single fetch over crawling.
-export const GET: APIRoute = async () => {
+// llms-full.txt — the case study, field pages, and writing samples in one
+// plain-text file, for agents that prefer a single fetch over crawling.
+export const GET: APIRoute = async ({ site }) => {
+  const base = (site ?? new URL('https://zainmhaq.com')).href.replace(/\/$/, '');
   const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
-
-  const sections = samples.map((s) =>
-    [
-      `# ${s.data.title}`,
-      '',
-      `> **Document type:** ${s.data.docType}`,
-      `> **Audience:** ${s.data.audience}`,
-      `> **Purpose:** ${s.data.purpose}`,
-      `> **Note:** ${s.data.note}`,
-      '',
-      '---',
-      '',
-      (s.body ?? '').trim(),
-    ].join('\n')
-  );
+  const projects = await getCollection('projects');
 
   const intro = [
-    '# Zain Haq — Technical Writer: all writing samples',
+    '# Zain Haq: full portfolio content',
     '',
-    'Portfolio of Zain Haq (zainmhaq.com), technical writer at Amazon.',
-    'Writing samples use fictional company and product names; the technical content is',
-    'representative of published documentation.',
+    DESCRIPTION,
+    'Writing samples of published documentation use fictional company and product names; the',
+    'technical content is representative of the published versions.',
     '',
   ].join('\n');
 
-  return new Response(intro + '\n' + sections.join('\n\n---\n\n') + '\n', {
+  const sections = [
+    intro,
+    ...projects.map(projectMarkdown),
+    ...FIELDS.map((f) => fieldMarkdown(f, base)),
+    ...samples.map(sampleMarkdown),
+  ];
+
+  return new Response(sections.join('\n---\n\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

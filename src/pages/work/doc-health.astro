@@ -1,0 +1,65 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Contact from '../../components/Contact.astro';
+import Toc from '../../components/Toc.astro';
+import DocHealthFigure from '../../components/DocHealthFigure.astro';
+
+const project = await getEntry('projects', 'doc-health');
+if (!project) throw new Error('src/content/projects/doc-health.md is missing');
+const { Content, headings } = await render(project);
+const { data } = project;
+---
+
+<Layout
+  title={`${data.title} case study · Zain Haq`}
+  description={data.summary}
+  path="/work/doc-health/"
+  ogType="article"
+>
+  <Nav />
+
+  <main id="main">
+    <header class="on-pine">
+      <div class="doc-header wrap">
+        <p class="doc-position"><a href="/#work">All work</a></p>
+        <h1 class="doc-title">{data.title}</h1>
+        <p class="doc-lede">{data.purpose}</p>
+        <dl class="doc-facts">
+          {
+            data.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </header>
+
+    <section class="on-wash" aria-labelledby="notes-label">
+      <div class="notes wrap split">
+        <h2 id="notes-label">About this case study</h2>
+        <p>{data.note}</p>
+      </div>
+    </section>
+
+    <div class="wrap doc-figure">
+      <DocHealthFigure />
+    </div>
+
+    <div class="doc-grid wrap">
+      <Toc headings={headings} />
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>

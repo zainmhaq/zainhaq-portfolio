@@ -382,29 +382,6 @@ a:hover {
   margin-bottom: 1em;
 }
 
-.spec {
-  max-width: var(--measure);
-  margin: 28px 0 24px;
-  border-top: 1px solid var(--hairline);
-  font-size: 16px;
-}
-
-.spec-row {
-  display: grid;
-  grid-template-columns: 8.5em minmax(0, 1fr);
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.spec dt {
-  font-weight: 700;
-}
-
-.spec dd {
-  color: var(--ink-2);
-}
-
 .project-link {
   font-weight: 600;
 }
@@ -1318,7 +1295,6 @@ a:hover {
     padding: 10px 0;
   }
 
-  .spec-row,
   .contact div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;

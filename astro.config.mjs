@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 
 /**
  * Wrap each Markdown table in a focusable, labelled region so keyboard users
@@ -32,8 +33,18 @@ function rehypeScrollableTables() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://zainmhaq.com',
+  // Keep the spaces between inline elements. The default, 'jsx', removes them.
+  compressHTML: true,
+  vite: {
+    build: {
+      // Without a target, the CSS minifier uses syntax that Safari 15 ignores,
+      // including the media queries for the phone layout.
+      cssTarget: ['chrome103', 'edge103', 'firefox102', 'safari15', 'ios15'],
+    },
+  },
   markdown: {
-    rehypePlugins: [rehypeScrollableTables],
+    // Astro's default Markdown processor doesn't run rehype plugins.
+    processor: unified({ rehypePlugins: [rehypeScrollableTables] }),
     shikiConfig: {
       // Dual themes so code blocks follow the site's light/dark toggle. Both
       // keep every token at 4.5:1 or better on the code-block backgrounds

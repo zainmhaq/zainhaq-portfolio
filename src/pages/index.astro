@@ -1,23 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { getImage, Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
+import SampleRow from '../components/SampleRow.astro';
+import Structure from '../components/Structure.astro';
+import StructureKey from '../components/StructureKey.astro';
 import DocHealthFigure from '../components/DocHealthFigure.astro';
-import { CONTACT, DESCRIPTION, TAGLINE } from '../site';
+import { CONTACT, DESCRIPTION, displayUrl, TAGLINE } from '../site';
 import { FIELDS } from '../data/fields';
 import portrait from '../assets/zain-haq.jpg';
 
 const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
+const docHealth = await getEntry('projects', 'doc-health');
+
+const readingMinutes = (body: string | undefined) =>
+  Math.max(1, Math.round((body ?? '').trim().split(/\s+/).length / 220));
 
 // A plain JPEG of the portrait for the structured data below.
 const portraitJpeg = await getImage({ src: portrait, width: 412, format: 'jpg' });
 
-// Structured data so search engines and AI agents can tie this site to the
-// same person's other profiles. jobTitle is Zain's actual title; knowsAbout
-// carries the wider range of work. https://schema.org/ProfilePage
+// Structured data for search engines and AI agents. https://schema.org/ProfilePage
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -49,147 +53,223 @@ const profile = {
   <Nav />
 
   <main id="main">
-    <header class="on-pine">
-      <div class="hero wrap">
-        <div>
-          <h1 class="hero-title">
-            I write the information people rely on, and build the tools that keep it right.
-          </h1>
-          <p class="hero-text">
-            I’m Zain Haq. I’ve spent more than seven years working with engineers, product
-            managers, and architects to turn complicated subjects into clear guides, procedures,
-            and content systems. I currently work at Amazon in Seattle.
-          </p>
-          <p class="hero-actions">
-            <a class="button" href="#work">See my work</a>
-            <a href={CONTACT.resume}>Resume (PDF)</a>
-          </p>
-        </div>
-        <Picture
-          src={portrait}
-          formats={['avif', 'webp']}
-          widths={[206, 412]}
-          sizes="260px"
-          alt="Zain Haq"
-          loading="eager"
-          class="hero-photo"
-        />
+    <header class="page intro">
+      <h1 class="intro-title">Zain Haq</h1>
+      <div class="block-grid">
+        <p class="intro-byline">
+          <span class="intro-role">{TAGLINE}</span><br />
+          Seattle, WA
+        </p>
+        <p class="intro-text">
+          I plan, write, and maintain documentation, and I develop software that reviews it. My
+          work includes API and integration documentation, procedures, publishing platforms, and
+          content review. I have more than seven years of experience at Amazon and H2O.ai.
+        </p>
       </div>
     </header>
 
-    <section id="work" class="band wrap" aria-labelledby="work-label">
-      <h2 id="work-label" class="visually-hidden">Selected work</h2>
-      <div class="feature-head">
-        <h3 class="band-title">Doc Health finds the guides that will trip people up</h3>
-        <div class="feature-copy">
-          <p>
-            I built an app that uses AI to review a team’s guides and shows which ones need
-            attention first. Every finding must quote the guide, a second AI check can reject it,
-            and a person makes every decision.
-          </p>
-          <a class="more" href="/work/doc-health/">Read the case study</a>
-        </div>
-      </div>
-      <DocHealthFigure />
+    <Structure
+      class="strip-band"
+      bodies={[...samples.map((s) => s.body), docHealth?.body]}
+      scale={0.42}
+      label="A drawing of the documents on this site, showing the sequence and length of their headings, text, lists, tables, and code."
+    />
 
-      <div class="work-pair">
-        <div>
-          <h3>Leading a documentation platform migration</h3>
-          <p class="meta">H2O.ai, Senior Technical Writer</p>
-        </div>
-        <ul class="plain-list">
-          <li>Led the move of the company’s documentation platform to Docusaurus.</li>
-          <li>Connected documentation to Jenkins pipelines, which automated API documentation updates.</li>
-          <li>Built a pipeline that produced PDF documentation for Dell AI Factory platform validation.</li>
-          <li>Ran weekly team stand-ups to set priorities, and mentored junior writers.</li>
-        </ul>
+    <div class="page">
+      <div class="strip-note">
+        <p>The documents on this site, drawn to scale by word count.</p>
+        <StructureKey />
       </div>
 
-      <div class="work-pair" id="samples">
-        <div>
-          <h3>Writing samples</h3>
-          <p class="meta">
-            The first three are published documents, recreated with fictional names.
-          </p>
-        </div>
-        <ul class="sample-list">
-          {
-            samples.map(({ id, data }) => (
+      <section id="projects" class="block block-grid" aria-labelledby="projects-label">
+        <h2 id="projects-label" class="block-label">Projects</h2>
+        <div class="block-body">
+          <div class="entry">
+            <h3 class="project-title">Doc Health</h3>
+            <p class="project-copy">
+              An application that reviews a documentation library with AI, ranks guides by urgency,
+              and supports each finding with a quotation from the text. A second AI call checks each
+              finding, and writers decide what to change.
+            </p>
+            <DocHealthFigure />
+            <p class="project-link"><a href="/work/doc-health/">Read the Doc Health case study</a></p>
+          </div>
+          <div class="entry">
+            <h3 class="project-title">Documentation platform migration, H2O.ai</h3>
+            <ul class="plain-list">
+              <li>Led the migration of the company’s documentation platform to Docusaurus.</li>
+              <li>Automated API documentation updates through Jenkins pipelines.</li>
               <li>
-                <a href={`/work/${id}/`}>{data.title}</a>
-                <p>{data.summary}</p>
-                <p class="meta">
-                  {data.docType} for {data.audience.charAt(0).toLowerCase() + data.audience.slice(1)}
-                </p>
+                Built a pipeline to produce PDF documentation for the Dell AI Factory validation of
+                H2O AI Cloud.
               </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="fields" class="band on-wash" aria-labelledby="fields-label">
-      <div class="wrap">
-        <h2 id="fields-label" class="band-title">Where this work applies</h2>
-        <p class="band-lede">
-          My job title is technical writer. The skills behind it are used in many other fields.
-          Each page shows the related work I’ve done and where that experience comes from.
-        </p>
-        <ul class="field-list">
-          {
-            FIELDS.map((f) => (
-              <li>
-                <a href={`/fields/${f.slug}/`}>{f.title}</a>
-                <p>{f.summary}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="about" class="band wrap split" aria-labelledby="about-label">
-      <div>
-        <h2 id="about-label" class="band-title">About me</h2>
-        <dl class="facts">
-          <div>
-            <dt>Amazon</dt>
-            <dd>Technical Writer, March 2025 to present</dd>
+            </ul>
           </div>
-          <div>
-            <dt>H2O.ai</dt>
-            <dd>Senior Technical Writer, May 2023 to November 2024</dd>
-            <dd>Technical Writer, June 2019 to May 2023</dd>
-          </div>
-          <div>
-            <dt>Northern Illinois University</dt>
-            <dd>B.A., English Studies in Literature</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="split-body">
-        <p>
-          At Amazon, I write documentation for Amazon Supply Chain Services and Buy with Prime. I
-          also review and approve other people’s content, and I built Doc Health to help with that
-          review.
-        </p>
-        <p>
-          Before Amazon, I spent five years at H2O.ai documenting machine learning platforms. I
-          started as a technical writer and went on to lead the documentation platform migration.
-        </p>
-        <p>
-          I test a product myself before I explain it, and I ask when a source is unclear. I use AI
-          to draft and review, but I check what it produces the way I’d check a colleague’s draft.
-        </p>
-        <p>
-          I’m interested in work where getting the words right matters to the outcome, whatever the
-          job is called.
-        </p>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <Contact />
+      <section id="samples" class="block block-grid" aria-labelledby="samples-label">
+        <h2 id="samples-label" class="block-label">Writing samples</h2>
+        <div class="block-body">
+          <p class="block-lede">
+            The first three samples are published documents, recreated with fictional product names.
+          </p>
+          <table class="samples">
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">Type</th>
+                <th scope="col">Audience</th>
+                <th scope="col" class="sample-length">Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                samples.map((sample) => (
+                  <SampleRow
+                    href={`/work/${sample.id}/`}
+                    mdHref={`/work/${sample.id}.md`}
+                    title={sample.data.title}
+                    docType={sample.data.docType}
+                    summary={sample.data.summary}
+                    audience={sample.data.audience}
+                    minutes={readingMinutes(sample.body)}
+                    pdf={sample.data.pdf}
+                  />
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="areas" class="block block-grid" aria-labelledby="areas-label">
+        <h2 id="areas-label" class="block-label">Areas of work</h2>
+        <div class="block-body">
+          <ul class="areas">
+            {
+              FIELDS.map((f) => (
+                <li>
+                  <a href={`/fields/${f.slug}/`}>{f.title}</a>
+                  <p>{f.summary}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="experience" class="block block-grid" aria-labelledby="experience-label">
+        <div class="block-rail">
+          <h2 id="experience-label" class="block-label">Experience</h2>
+          <Picture
+            src={portrait}
+            formats={['avif', 'webp']}
+            widths={[206, 412]}
+            sizes="206px"
+            alt="Zain Haq"
+            loading="lazy"
+            class="about-photo"
+          />
+          <p class="facts-more"><a href={CONTACT.resume}>Resume (PDF)</a></p>
+        </div>
+        <div class="block-body">
+          <div class="job">
+            <h3>Amazon, Technical Writer</h3>
+            <p class="dates">March 2025 to present</p>
+            <p>
+              Documentation for Amazon Supply Chain Services and the Buy with Prime GraphQL APIs.
+              Content review and approval, developer feedback, and development of Doc Health.
+            </p>
+          </div>
+          <div class="job">
+            <h3>H2O.ai, Senior Technical Writer</h3>
+            <p class="dates">May 2023 to November 2024</p>
+            <p>
+              Documentation platform migration, publishing automation, team coordination, and
+              mentoring. Deployment documentation for distributed machine learning platforms.
+            </p>
+          </div>
+          <div class="job">
+            <h3>H2O.ai, Technical Writer</h3>
+            <p class="dates">June 2019 to May 2023</p>
+            <p>Product and API documentation for the company’s predictive AI platform.</p>
+          </div>
+          <div class="job">
+            <h3>Northern Illinois University</h3>
+            <p class="dates">Bachelor of Arts, English Studies in Literature</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="block block-grid" aria-labelledby="contact-label">
+        <h2 id="contact-label" class="block-label">Contact</h2>
+        <div class="block-body">
+          <dl class="contact">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <button type="button" class="copy-button" data-copy={CONTACT.email} hidden>
+                  Copy
+                </button>
+                <span class="visually-hidden" role="status" data-copy-status></span>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={CONTACT.linkedin}
+                  >{displayUrl(CONTACT.linkedin)}</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd>
+                <a href={CONTACT.github}
+                  >{displayUrl(CONTACT.github)}</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Resume</dt>
+              <dd>
+                <a href={CONTACT.resume} aria-label="Resume, PDF, one page">PDF, one page</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
   </main>
 
   <Footer />
 </Layout>
+
+<script>
+  // Copy-to-clipboard for the email address. The button stays hidden unless
+  // the browser can write to the clipboard, so the plain mailto link always works.
+  const button = document.querySelector<HTMLButtonElement>('.copy-button');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (button && status && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+        status.textContent = 'Email address copied.';
+      } catch {
+        button.textContent = 'Copy failed';
+        status.textContent = 'Could not copy. Select the address to copy it instead.';
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.textContent = 'Copy';
+        status.textContent = '';
+      }, 2500);
+    });
+  }
+</script>

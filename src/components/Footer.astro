@@ -11,10 +11,15 @@ const updated = built.toLocaleDateString('en-US', {
 });
 ---
 
-<footer class="footer wrap">
-  <p>&copy; {year} Zain Haq. Updated {updated}.</p>
-  <p>
-    No cookies or trackers. <a href={SOURCE_REPO}>Source on GitHub</a>.
-    <a href="/llms.txt">Content map for AI agents</a>.
-  </p>
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      &copy; {year} Zain Haq<br />
+      Updated {updated}
+    </p>
+    <p class="footer-colophon">
+      Set in Heros, after Helvetica. Built with Astro; <a href={SOURCE_REPO}>source on GitHub</a>.
+      Machine-readable index: <a href="/llms.txt">llms.txt</a>. No cookies or trackers.
+    </p>
+  </div>
 </footer>

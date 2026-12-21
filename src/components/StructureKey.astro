@@ -1,0 +1,22 @@
+---
+const KINDS = [
+  ['heading', 'Heading'],
+  ['text', 'Text'],
+  ['list', 'List or steps'],
+  ['table', 'Table'],
+  ['code', 'Code'],
+];
+---
+
+<ul class="key" aria-label="Key">
+  {
+    KINDS.map(([kind, name]) => (
+      <li>
+        <span class="strip" aria-hidden="true">
+          <i class={kind} />
+        </span>
+        {name}
+      </li>
+    ))
+  }
+</ul>

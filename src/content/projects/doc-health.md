@@ -1,73 +1,59 @@
 ---
 title: Doc Health
-summary: An app that uses AI to review a team's guides, shows which ones need attention, and backs every finding with an exact quote.
-purpose: I built Doc Health so that a team can see which of its guides will trip up a reader, and what to fix first.
+summary: An application that reviews a documentation library with AI, ranks guides by urgency, and supports each finding with a quotation.
+purpose: An application that reviews a documentation library with AI, ranks guides by urgency, and supports each finding with a quotation from the text.
 facts:
-  - label: My role
-    value: Designer and builder
-  - label: Made for
-    value: Writers and the managers of documentation teams
-  - label: Reviewer
-    value: Claude, with fixed instructions and no access to tools
+  - label: Role
+    value: Design and development
+  - label: Users
+    value: Writers and documentation managers
+  - label: Model
+    value: Claude
   - label: Status
     value: In development
-note: I built this tool while working at Amazon. This page describes the version I'm finishing now. It leaves out internal systems and results, and the guides in the illustration are made up.
+note: Developed at Amazon. This page describes the version now being completed. Internal systems and results are omitted, and the guides in the illustration are fictional.
 ---
 
-## The problem
+## Background
 
-AI has made it easy to produce more documentation. It hasn't made it easier to know whether that documentation is right. A guide can read smoothly and still contain a step nobody can follow, two sections that disagree, or a term it never explains.
+AI has increased the volume of documentation that teams produce. Volume makes review harder: a guide can read well and still contain a step that cannot be followed, sections that contradict each other, or terms that are never defined.
 
-I first built a VS Code extension that scored one draft at a time. A score told a writer how a draft was doing. It didn't tell a team which of its published guides needed work, or why. Doc Health is the answer to that second question.
+The first version of this tool was a VS Code extension that scored one draft at a time. It helped individual writers but did not show a team which published guides needed work. Doc Health extends the review to the full library.
 
-## What a team sees
+## Interface
 
-Doc Health opens on one page in a browser. Each guide has a status in words: **At risk**, **Needs attention**, or **Healthy**. The most urgent guides come first, and each row names the one finding to look at first.
+Doc Health presents one page per documentation library. Each guide has one of three statuses: **At risk**, **Needs attention**, or **Healthy**. The most urgent guides appear first, each with its most important finding.
 
-A guide's own page lists its findings. Each one shows the quoted text, what's wrong, and a suggested fix. The writer can open a working session on a finding, get an edit to copy, and decide whether to use it. Doc Health never changes a guide itself.
+A guide's page lists its findings. Each finding includes the quoted text, an explanation, and a suggested correction. Writers can request a proposed edit and copy it. Doc Health does not modify source files.
 
-Writers can also answer "Was this right?" for a finding. Their answers show how accurate the reviewer is for each kind of problem. If one kind of check isn't accurate enough, I can turn it off.
+Writers can also record whether a finding was correct. The responses measure accuracy for each type of check, and checks that fall below the required accuracy are disabled.
 
-## How a review works
+## Review process
 
-1. Doc Health checks whether a guide, or a source it must match, has changed. If nothing has changed, the last result stands.
-2. An AI reviewer reads the guide against nine areas, such as whether a procedure can be followed.
-3. The reviewer must support each finding with an exact quote. The code rejects an answer if its quote isn't in the guide.
-4. A second, separate AI call rereads the guide and confirms, revises, or rejects each finding.
-5. A scorer turns the findings that remain into a status.
+1. Doc Health identifies guides that have changed, or whose source documents have changed, since the last review.
+2. An AI reviewer evaluates each guide in nine areas, such as whether its procedures can be followed.
+3. The application verifies that every quotation appears in the guide and rejects responses that fail this test.
+4. A second, independent AI call confirms, revises, or rejects each finding.
+5. A scoring component converts the remaining findings into a status.
 
-Each guide can be linked to its sources of truth: the documents or code files it must match. When a source changes, Doc Health checks the guide again, even if the guide's own text is the same.
+## Design principles
 
-## Decisions that shaped it
+| Principle | Implementation |
+|---|---|
+| Findings are advisory | The page states that AI produced the results. Findings never block publication. |
+| Evidence is separate from scoring | Each review is stored as a permanent record. Scoring rules are versioned and can be reapplied to past reviews without new AI calls. |
+| Changes must be meaningful | AI results vary between runs, so a guide is reported as worse only if its text has also changed. |
+| Incomplete reviews are disclosed | A guide that could not be reviewed is labeled "Not scanned", with the reason. |
+| Results lead to action | The page identifies who last changed a guide and counts the findings that have been corrected. |
 
-### It gives advice and never blocks anyone
+## Scope
 
-AI findings can be wrong. Doc Health says on the page that an AI wrote the results, and it can't stop anyone from publishing.
+The following features were considered and excluded:
 
-### It separates the evidence from the verdict
+- Rankings of individual writers
+- Document age as a measure of quality
+- Rule-based style and link checks, which other tools provide
+- Automatic edits to source files
+- Automatic tickets for every finding
 
-Each review is saved as a record that never changes. A separate, versioned scorer reads that record and sets the status. If I improve the scoring, I can apply it to old reviews without paying for new AI calls, and I can trace why a status moved.
-
-### It doesn't overreact to noise
-
-Two AI reviews of the same text can differ. Doc Health says a guide "got worse" only when the guide's text has changed too. The numeric score stays hidden until testing shows that it holds steady.
-
-### It says when it doesn't know
-
-If a review doesn't finish, the guide reads "Not scanned", with the reason in a plain sentence. A failed review never appears as a zero or as a healthy result.
-
-### It helps people act
-
-A dashboard that nobody visits fixes nothing. Doc Health is built around a short loop: show who last changed the guide, make the fix easy to copy, and count the findings that were fixed.
-
-## What I left out
-
-- **Leaderboards.** Ranking writers would punish the people who take on the hardest guides.
-- **Document age as a measure of quality.** An old guide can be correct, and a new one can be wrong.
-- **Fixed style and link checks.** Other tools already do this well and can run beside Doc Health.
-- **Automatic edits.** A person who knows the product should approve every change.
-- **A ticket for every finding.** A long queue of small tasks hides the important ones.
-
-## What this work involved
-
-Doc Health started as a writing problem and became a product. I researched how similar tools are designed and run, chose what to build, wrote the reviewer's instructions and the interface text, and set up the tests that decide when a result is reliable enough to show.
+A numeric score is calculated but not displayed. It will appear only after testing shows that repeated reviews of the same text produce consistent results.

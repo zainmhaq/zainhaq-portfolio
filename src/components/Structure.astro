@@ -1,0 +1,30 @@
+---
+// A document drawn as a strip. Each block's width follows its word count.
+import { structure } from '../structure';
+
+interface Props {
+  bodies: (string | undefined)[];
+  /** Pixels per word. Leave out to fill the available width. */
+  scale?: number;
+  label: string;
+  class?: string;
+}
+
+const { bodies, scale, label, class: className } = Astro.props;
+---
+
+<div class:list={['strip', className]} role="img" aria-label={label}>
+  {
+    bodies.map((body) => (
+      <span class="strip-doc">
+        {structure(body).map((b) =>
+          b.kind === 'heading' ? (
+            <i class="heading" />
+          ) : (
+            <i class={b.kind} style={scale ? `width:${Math.max(3, Math.round(b.words * scale))}px` : `--words:${b.words}`} />
+          )
+        )}
+      </span>
+    ))
+  }
+</div>

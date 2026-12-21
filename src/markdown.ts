@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import type { Field } from './data/fields';
+import { INDUSTRIES, type Field } from './data/fields';
 
 // Plain-Markdown versions of the site's content, shared by the .md routes and
 // llms-full.txt.
@@ -38,7 +38,7 @@ export const fieldMarkdown = (field: Field, base: string) =>
   [
     `# ${field.title}`,
     '',
-    field.intro,
+    field.summary,
     '',
     `Related roles: ${field.roles.join(', ')}`,
     '',
@@ -46,6 +46,6 @@ export const fieldMarkdown = (field: Field, base: string) =>
       (e) => `- **${e.heading}.** ${e.text}${e.link ? ` [${e.link.label}](${base}${e.link.href})` : ''}`
     ),
     '',
-    field.background,
+    `Industry experience: ${INDUSTRIES}`,
     '',
   ].join('\n');

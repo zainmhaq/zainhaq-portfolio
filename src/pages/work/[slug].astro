@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import Structure from '../../components/Structure.astro';
 import Toc from '../../components/Toc.astro';
 
 export async function getStaticPaths() {
@@ -30,12 +31,13 @@ const minutes = Math.max(1, Math.round(words / 220));
 >
   <Nav />
 
-  <main id="main">
-    <header class="on-pine">
-      <div class="doc-header wrap">
-        <p class="doc-position">
-          <a href="/#samples">Writing samples</a>, {index + 1} of {all.length}
-        </p>
+  <main id="main" class="page">
+    <header class="doc-header block-grid">
+      <div class="block-rail doc-position">
+        <p>Writing sample {index + 1} of {all.length}</p>
+        <p><a href="/#samples">All writing samples</a></p>
+      </div>
+      <div class="block-body">
         <h1 class="doc-title">{sample.data.title}</h1>
         <p class="doc-lede">{sample.data.purpose}</p>
         <dl class="doc-facts">
@@ -62,31 +64,37 @@ const minutes = Math.max(1, Math.round(words / 220));
       </div>
     </header>
 
-    <section class="on-wash" aria-labelledby="notes-label">
-      <div class="notes wrap split">
-        <h2 id="notes-label">What to look for in this sample</h2>
-        <div class="split-body">
-          <ul class="plain-list">
-            {sample.data.highlights.map((h) => <li>{h}</li>)}
-          </ul>
-          <p class="notes-disclosure">{sample.data.note}</p>
-        </div>
+    <Structure
+      class="doc-strip"
+      bodies={[sample.body]}
+      label="A drawing of this document's structure, showing its headings, text, lists, tables, and code."
+    />
+
+    <section class="block block-grid reviewer-notes" aria-labelledby="notes-label">
+      <h2 id="notes-label" class="block-label">Notes</h2>
+      <div class="block-body">
+        <p>{sample.data.note}</p>
+        <h3>What to look for</h3>
+        <ul>
+          {sample.data.highlights.map((h) => <li>{h}</li>)}
+        </ul>
       </div>
     </section>
 
-    <div class="doc-grid wrap">
+    <div class="block block-grid doc">
       <Toc headings={headings} />
-      <article class="prose">
+      <article class="block-body prose">
         <Content />
       </article>
     </div>
 
-    <nav class="pager" aria-label="More samples">
-      <div class="pager-links wrap">
+    <nav class="block block-grid pager" aria-labelledby="pager-label">
+      <p id="pager-label" class="block-label">More samples</p>
+      <div class="block-body pager-links">
         {
           prev && (
             <p>
-              <span class="pager-dir">Previous sample</span>
+              <span class="pager-dir">Previous</span>
               <a href={`/work/${prev.id}/`}>{prev.data.title}</a>
             </p>
           )
@@ -94,7 +102,7 @@ const minutes = Math.max(1, Math.round(words / 220));
         {
           next && (
             <p>
-              <span class="pager-dir">Next sample</span>
+              <span class="pager-dir">Next</span>
               <a href={`/work/${next.id}/`}>{next.data.title}</a>
             </p>
           )

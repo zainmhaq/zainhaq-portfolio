@@ -7,10 +7,10 @@ export const CONTACT = {
   resume: '/zain-haq-resume.pdf',
 };
 
-/** Who Zain is, in one line and in two sentences. Used in page metadata and llms.txt. */
-export const TAGLINE = 'Writing, content strategy, and AI review tools';
+/** Used in page metadata, structured data, and llms.txt. */
+export const TAGLINE = 'Documentation, content strategy, and knowledge systems';
 export const DESCRIPTION =
-  'Zain Haq writes the information people rely on and builds the tools that keep it accurate. He has more than seven years of experience and works at Amazon in Seattle.';
+  'Portfolio of Zain Haq: technical and operational documentation, content strategy, and software for content review. Based in Seattle, with experience at Amazon and H2O.ai.';
 
 export const SOURCE_REPO = 'https://github.com/zainmhaq/zainhaq-portfolio';
 

@@ -46,6 +46,18 @@ Writers can also record whether a finding was correct. The responses measure acc
 | Incomplete reviews are disclosed | A guide that could not be reviewed is labeled "Not scanned", with the reason. |
 | Results lead to action | The page identifies who last changed a guide and counts the findings that have been corrected. |
 
+## Measures of success
+
+Three measures show whether Doc Health is accurate, consistent, and useful.
+
+| Question | Measure |
+|---|---|
+| Are the findings correct? | The share of findings that writers mark as correct, for each type of check |
+| Are the results consistent? | The number of guides whose status changes when the same text is reviewed again |
+| Do the findings lead to improvements? | The number of findings corrected since the previous review |
+
+Changes to the AI reviewer are tested against findings that writers have already assessed. This page defines the measures and does not report results.
+
 ## Scope
 
 The following features were considered and excluded:

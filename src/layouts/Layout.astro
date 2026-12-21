@@ -8,11 +8,20 @@ interface Props {
   description: string;
   path?: string;
   ogType?: 'website' | 'article';
+  /** Address of the page's Markdown version, for AI tools. */
+  markdown?: string;
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
 }
 
-const { title, description, path = '/', ogType = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  path = '/',
+  ogType = 'website',
+  markdown,
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(path, Astro.site);
 // Link-preview image for LinkedIn, Slack, and other apps; built by scripts/og-image/build.py.
 const ogImage = new URL('/og-image.png', Astro.site);
@@ -43,6 +52,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Markdown" />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <slot name="head" />
     <script is:inline>

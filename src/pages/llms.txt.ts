@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Areas of work',
     '',
     ...FIELDS.map(
-      (f) => `- [${f.title}](${base}/fields/${f.slug}/): ${f.summary} Related roles: ${f.roles.join(', ')}.`
+      (f) => `- [${f.title}](${base}/fields/${f.slug}.md): ${f.summary} Related roles: ${f.roles.join(', ')}.`
     ),
     '',
     '## Writing samples',

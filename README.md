@@ -2,7 +2,7 @@
 
 Personal portfolio site for Zain Haq: documentation, content strategy, and knowledge systems. Built with Astro, deployed to GitHub Pages.
 
-Writing samples are Markdown files rendered as native HTML pages (docs-as-code), with PDF downloads and machine-readable twins for AI agents (`/llms.txt`, `/llms-full.txt`, and a raw `.md` route per sample).
+Writing samples are Markdown files rendered as native HTML pages (docs-as-code), with PDF downloads and machine-readable twins for AI agents (`/llms.txt`, `/llms-full.txt`, and a `.md` version of each sample, case study, and area page, linked from the page's `<head>`).
 
 ## Add or update a writing sample
 
@@ -38,7 +38,7 @@ This repository is public. Don't add internal system names, results, or real gui
 
 ## Add or update an area of work
 
-Each area page lists the projects, documents, and experience that relate to one group of roles, so you can link to it from an application. Edit `src/data/fields.ts`. The page at `/fields/<slug>/`, the home page row, the sitemap, and `llms.txt` update from that file. List only work you've done.
+Each area page lists the projects, documents, and experience that relate to one group of roles, so you can link to it from an application. Edit `src/data/fields.ts`. The page at `/fields/<slug>/`, its Markdown copy, the home page row, the sitemap, and `llms.txt` update from that file. List only work you've done.
 
 ## Local development
 

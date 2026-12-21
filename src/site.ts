@@ -10,7 +10,7 @@ export const CONTACT = {
 /** Who Zain is, in one line and in two sentences. Used in page metadata and llms.txt. */
 export const TAGLINE = 'Writing, content strategy, and AI review tools';
 export const DESCRIPTION =
-  'Zain Haq writes the information people rely on and builds the tools that keep it accurate. He has more than seven years of experience and works at Amazon in Seattle.';
+  'Zain Haq is a writer who works in documentation, content strategy, and AI-assisted review. He has more than seven years of experience and works at Amazon in Seattle.';
 
 export const SOURCE_REPO = 'https://github.com/zainmhaq/zainhaq-portfolio';
 

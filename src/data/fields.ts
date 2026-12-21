@@ -42,10 +42,10 @@ export const FIELDS: Field[] = [
       'Content governance',
     ],
     intro:
-      'I work on whole libraries as well as single pages: how content is organized, who keeps it current, and how a team finds out that something has gone wrong.',
+      'I work on whole libraries as well as single pages: how content is organized, who keeps it current, and how a team identifies problems.',
     evidence: [
       {
-        heading: 'A health check for a whole library',
+        heading: 'Library-wide review',
         text: 'Doc Health reviews every guide in a library and lists them with the most urgent first, so a team can decide what to fix. It can also check a guide against the documents it must match.',
         link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
       },
@@ -72,11 +72,11 @@ export const FIELDS: Field[] = [
     summary: 'Helping people understand a product, in the interface and in the guides around it.',
     roles: ['UX writing', 'Product education', 'Instructional design', 'Content development'],
     intro:
-      "I write for someone who is partway through a task and needs the next step. That applies to a status message, a setup screen, and a full guide.",
+      "I write text that helps people complete a task, from status messages and setup screens to full guides.",
     evidence: [
       {
         heading: 'Interface text for my own product',
-        text: "I wrote Doc Health so that every status and failure has its own plain sentence. When a review doesn’t finish, the page says so and says what happens next.",
+        text: "Doc Health explains each status and error in plain language. When a review doesn’t finish, the page says so and describes what happens next.",
         link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
       },
       {
@@ -84,8 +84,8 @@ export const FIELDS: Field[] = [
         text: 'At H2O.ai, I tested in-product text by using the application, then identified changes that would make it clearer.',
       },
       {
-        heading: 'Teaching a task in order',
-        text: 'This guide explains each idea just before the reader needs it, then walks through the steps and shows what a correct result looks like.',
+        heading: 'Step-by-step instruction',
+        text: 'This guide introduces each concept before the reader needs it, then gives the steps and shows the expected result.',
         link: { href: AUTH, label: 'Read the authentication guide' },
       },
       {
@@ -99,14 +99,14 @@ export const FIELDS: Field[] = [
   {
     slug: 'product-and-project-management',
     title: 'Product and project management',
-    summary: 'Working out what to build, coordinating the people involved, and getting it finished.',
+    summary: 'Planning a product, coordinating the work, and seeing it through to completion.',
     roles: ['Product management', 'Project management'],
     intro:
       'I have taken a tool from a first idea to a working product, and I have coordinated documentation work across writers, engineers, and product managers.',
     evidence: [
       {
-        heading: 'Product decisions, with reasons',
-        text: 'The Doc Health case study covers who the product is for, what it does, and the features I decided against.',
+        heading: 'Product decisions',
+        text: 'The Doc Health case study covers who the product is for, what it does, and the features I left out, with the reasons.',
         link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
       },
       {
@@ -114,8 +114,8 @@ export const FIELDS: Field[] = [
         text: "I led H2O.ai’s documentation platform migration to Docusaurus.",
       },
       {
-        heading: 'Running the work week to week',
-        text: 'I led weekly stand-ups with the H2O.ai documentation team to set priorities, clear roadblocks, and stay in step with product timelines.',
+        heading: 'Team coordination',
+        text: 'I led weekly stand-ups with the H2O.ai documentation team to set priorities, address roadblocks, and stay aligned with product timelines.',
       },
       {
         heading: 'Launch work across teams',
@@ -123,7 +123,7 @@ export const FIELDS: Field[] = [
       },
     ],
     background:
-      'I have done this work as a technical writer. My job title has not been product manager or project manager.',
+      'I have done this work in technical writing roles, not in a dedicated product or project management position.',
   },
   {
     slug: 'procedures-and-regulated-documentation',
@@ -137,7 +137,7 @@ export const FIELDS: Field[] = [
       'Paralegal and legal assistant work',
     ],
     intro:
-      'In some documents, a missing step or an outdated version has real consequences. My habits suit that work: test the procedure, cite the source, control the version, and record the review.',
+      'Regulated documents depend on complete steps and current versions. My approach suits that work: test the procedure, cite the source, control the version, and record the review.',
     evidence: [
       {
         heading: 'Procedures with exact steps',
@@ -159,12 +159,12 @@ export const FIELDS: Field[] = [
       },
     ],
     background:
-      'My experience is in software and commerce. I would need to learn the rules of a regulated field. I already work with exact procedures, version control, and formal review.',
+      'My experience is in software and commerce, not in a regulated industry. It includes exact procedures, version control, and formal review.',
   },
   {
     slug: 'proposals-policy-and-communications',
     title: 'Proposals, policy, and communications',
-    summary: 'Explaining a complex subject to the people who decide, fund, or buy.',
+    summary: 'Explaining complex subjects to decision-makers, funders, and customers.',
     roles: [
       'Proposal writing and procurement',
       'Grant writing',
@@ -174,7 +174,7 @@ export const FIELDS: Field[] = [
       'Marketing',
     ],
     intro:
-      'This writing has to earn a decision from a reader who may not share your background. I make the case in plain language, support each claim, and say what is still uncertain.',
+      'These documents help readers make informed decisions. I write in plain language, support each claim, and state what is still uncertain.',
     evidence: [
       {
         heading: 'Helping readers evaluate a solution',
@@ -187,12 +187,12 @@ export const FIELDS: Field[] = [
         link: { href: POST, label: 'Read the post' },
       },
       {
-        heading: 'Rules for responsible AI use',
-        text: 'I set limits on what Doc Health may do: it shows its evidence, says when a check did not finish, and leaves every decision to a person.',
+        heading: 'Responsible use of AI',
+        text: 'I designed Doc Health to show its evidence, report when a check did not finish, and leave every decision to a person.',
         link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
       },
       {
-        heading: 'Close reading',
+        heading: 'Education',
         text: 'I have a B.A. in English Studies in Literature from Northern Illinois University.',
       },
     ],

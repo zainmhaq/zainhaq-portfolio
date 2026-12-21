@@ -39,7 +39,7 @@ const { field } = Astro.props;
     </header>
 
     <section class="band wrap" aria-labelledby="evidence-label">
-      <h2 id="evidence-label" class="band-title">Related work I’ve done</h2>
+      <h2 id="evidence-label" class="band-title">Related work</h2>
       <div class="evidence">
         {
           field.evidence.map((e) => (
@@ -55,7 +55,7 @@ const { field } = Astro.props;
           ))
         }
       </div>
-      <p class="background"><strong>Where this experience comes from.</strong> {field.background}</p>
+      <p class="background"><strong>Background.</strong> {field.background}</p>
     </section>
 
     <Contact />

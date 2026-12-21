@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import Toc from '../../components/Toc.astro';
 
 export async function getStaticPaths() {
   const samples = await getCollection('samples');
@@ -19,7 +20,6 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
 
 const words = (sample.body ?? '').trim().split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 220));
-const toc = headings.filter((h) => h.depth === 2);
 ---
 
 <Layout
@@ -30,13 +30,12 @@ const toc = headings.filter((h) => h.depth === 2);
 >
   <Nav />
 
-  <main id="main" class="page">
-    <header class="doc-header block-grid">
-      <div class="block-rail doc-position">
-        <p>Writing sample {index + 1} of {all.length}</p>
-        <p><a href="/#work">All writing samples</a></p>
-      </div>
-      <div class="block-body">
+  <main id="main">
+    <header class="on-pine">
+      <div class="doc-header wrap">
+        <p class="doc-position">
+          <a href="/#samples">Writing samples</a>, {index + 1} of {all.length}
+        </p>
         <h1 class="doc-title">{sample.data.title}</h1>
         <p class="doc-lede">{sample.data.purpose}</p>
         <dl class="doc-facts">
@@ -55,7 +54,7 @@ const toc = headings.filter((h) => h.depth === 2);
           <div>
             <dt>Other formats</dt>
             <dd>
-              <a href={`/samples/${sample.data.pdf}`} target="_blank" rel="noopener noreferrer">PDF</a>,
+              <a href={`/samples/${sample.data.pdf}`}>PDF</a>,
               <a href={`/work/${sample.id}.md`}>Markdown</a>
             </dd>
           </div>
@@ -63,48 +62,31 @@ const toc = headings.filter((h) => h.depth === 2);
       </div>
     </header>
 
-    <section class="block block-grid reviewer-notes" aria-labelledby="notes-label">
-      <h2 id="notes-label" class="block-label">Notes for reviewers</h2>
-      <div class="block-body">
-        <p>{sample.data.note}</p>
-        <h3>What to look for</h3>
-        <ul>
-          {sample.data.highlights.map((h) => <li>{h}</li>)}
-        </ul>
+    <section class="on-wash" aria-labelledby="notes-label">
+      <div class="notes wrap split">
+        <h2 id="notes-label">What to look for in this sample</h2>
+        <div class="split-body">
+          <ul class="plain-list">
+            {sample.data.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <p class="notes-disclosure">{sample.data.note}</p>
+        </div>
       </div>
     </section>
 
-    <div class="block block-grid doc">
-      <div class="block-rail doc-rail">
-        {
-          toc.length > 1 ? (
-            <nav class="toc" aria-labelledby="toc-label">
-              <p id="toc-label" class="block-label">On this page</p>
-              <ul>
-                {toc.map((h) => (
-                  <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : (
-            <p class="block-label">The document</p>
-          )
-        }
-      </div>
-      <article class="block-body prose">
+    <div class="doc-grid wrap">
+      <Toc headings={headings} />
+      <article class="prose">
         <Content />
       </article>
     </div>
 
-    <nav class="block block-grid pager" aria-labelledby="pager-label">
-      <p id="pager-label" class="block-label">More samples</p>
-      <div class="block-body pager-links">
+    <nav class="pager" aria-label="More samples">
+      <div class="pager-links wrap">
         {
           prev && (
             <p>
-              <span class="pager-dir">Previous</span>
+              <span class="pager-dir">Previous sample</span>
               <a href={`/work/${prev.id}/`}>{prev.data.title}</a>
             </p>
           )
@@ -112,7 +94,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {
           next && (
             <p>
-              <span class="pager-dir">Next</span>
+              <span class="pager-dir">Next sample</span>
               <a href={`/work/${next.id}/`}>{next.data.title}</a>
             </p>
           )

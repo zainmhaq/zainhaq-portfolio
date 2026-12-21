@@ -93,7 +93,7 @@ The design follows the International Typographic Style: a fixed grid, asymmetric
 - Layout: a label rail and a content column, separated by heavy rules. Running text stays at about 70 characters per line.
 - Structure strips: each strip is drawn at build time from a document's own headings, text, lists, tables, and code. Widths follow word counts. Don't use the patterns as decoration elsewhere.
 - Status marks in the Doc Health illustration are filled, half-filled, crossed, or outlined. The word always appears beside the mark.
-- Copy: dry and factual. State what was done, for whom, and with what result. Avoid slogans, rhetorical questions, and commentary on job titles.
+- Copy: dry and factual. State what was done, for whom, and with what result. Avoid slogans, rhetorical questions, and commentary on job titles. Every claim must trace to the resume, a sample, or Doc Health.
 - Avoid rounded cards, gradients, icon rows, small uppercase labels, numbered sections, and scroll animations.
 - Code blocks use the `github-light-high-contrast` and `github-dark-default` Shiki themes. Wide tables are wrapped in a focusable region (a small rehype plugin in `astro.config.mjs`) so they can be scrolled with a keyboard.
 - The favicon is "zh" in Atkinson Hyperlegible Next, fitted to a 16 px grid.

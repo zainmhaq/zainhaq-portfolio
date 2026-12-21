@@ -13,16 +13,16 @@ pdf: ai-documentation-quality-scoring-tool-social-post.pdf
 order: 4
 ---
 
-AI helps teams write more documentation. Reviewing it all is now the harder problem.
+AI helps teams write more documentation, which leaves more of it to review.
 
-At Amazon, I built Doc Health to address this. It reviews a documentation library, gives each guide a status (At risk, Needs attention, or Healthy), and lists the most urgent guides first.
+At Amazon, I built Doc Health to support that review. It reads a documentation library, gives each guide a status (At risk, Needs attention, or Healthy), and lists the most urgent guides first.
 
 Three design decisions shaped it:
 
-- **Every finding includes a quotation.** If the quoted text is not in the guide, the finding is rejected.
-- **Every finding is reviewed twice.** A second AI call can revise or reject the first result.
-- **Every finding is advisory.** Doc Health does not edit guides or block publication.
+- **Findings include a quotation.** If the quoted text is not in the guide, the finding is rejected.
+- **Findings are checked twice.** A second AI call can revise or reject the first result.
+- **Findings are advisory.** Doc Health does not edit guides or block publication.
 
 An earlier version scored one draft at a time. Reviewing the full library shows a team where to start.
 
-The final decision stays with the writer.
+Writers decide what to change.

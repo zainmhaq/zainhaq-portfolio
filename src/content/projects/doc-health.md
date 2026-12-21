@@ -16,7 +16,7 @@ note: Developed at Amazon. This page describes the version now being completed. 
 
 ## Background
 
-AI has increased the volume of documentation that teams produce. Volume makes review harder: a guide can read well and still contain a step that cannot be followed, sections that contradict each other, or terms that are never defined.
+AI helps teams produce more documentation, which leaves more of it to review. A well-written guide can still contain a step that cannot be followed, sections that contradict each other, or terms that are never defined.
 
 The first version of this tool was a VS Code extension that scored one draft at a time. It helped individual writers but did not show a team which published guides needed work. Doc Health extends the review to the full library.
 
@@ -26,7 +26,7 @@ Doc Health presents one page per documentation library. Each guide has one of th
 
 A guide's page lists its findings. Each finding includes the quoted text, an explanation, and a suggested correction. Writers can request a proposed edit and copy it. Doc Health does not modify source files.
 
-Writers can also record whether a finding was correct. The responses measure accuracy for each type of check, and checks that fall below the required accuracy are disabled.
+Writers can also record whether a finding was correct. The responses measure accuracy for each type of check, and the design disables checks that fall below the required accuracy.
 
 ## Review process
 
@@ -42,21 +42,21 @@ Writers can also record whether a finding was correct. The responses measure acc
 |---|---|
 | Findings are advisory | The page states that AI produced the results. Findings never block publication. |
 | Evidence is separate from scoring | Each review is stored as a permanent record. Scoring rules are versioned and can be reapplied to past reviews without new AI calls. |
-| Changes must be meaningful | AI results vary between runs, so a guide is reported as worse only if its text has also changed. |
+| Results account for variation | AI results vary between runs, so a guide is reported as worse only if its text has also changed. |
 | Incomplete reviews are disclosed | A guide that could not be reviewed is labeled "Not scanned", with the reason. |
-| Results lead to action | The page identifies who last changed a guide and counts the findings that have been corrected. |
+| Results support follow-up | The page identifies who last changed a guide and counts the findings that have been corrected. |
 
 ## Measures of success
 
 Three measures show whether Doc Health is accurate, consistent, and useful.
 
-| Question | Measure |
+| Goal | Measure |
 |---|---|
-| Are the findings correct? | The share of findings that writers mark as correct, for each type of check |
-| Are the results consistent? | The number of guides whose status changes when the same text is reviewed again |
-| Do the findings lead to improvements? | The number of findings corrected since the previous review |
+| Accurate findings | The share of findings that writers mark as correct, for each type of check |
+| Consistent results | The number of guides whose status changes when the same text is reviewed again |
+| Improved guides | The number of findings corrected since the previous review |
 
-Changes to the AI reviewer are tested against findings that writers have already assessed. This page defines the measures and does not report results.
+The design tests each change to the AI reviewer against findings that writers have already assessed. This page defines the measures and does not report results.
 
 ## Scope
 

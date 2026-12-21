@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Contact from '../../components/Contact.astro';
+import { FIELDS } from '../../data/fields';
+
+export function getStaticPaths() {
+  return FIELDS.map((field) => ({ params: { slug: field.slug }, props: { field } }));
+}
+
+const { field } = Astro.props;
+---
+
+<Layout
+  title={`${field.title} · Zain Haq`}
+  description={field.summary}
+  path={`/fields/${field.slug}/`}
+>
+  <Nav />
+
+  <main id="main">
+    <header class="on-pine">
+      <div class="doc-header wrap">
+        <p class="doc-position"><a href="/#fields">All fields</a></p>
+        <h1 class="doc-title">{field.title}</h1>
+        <p class="doc-lede">{field.intro}</p>
+        <dl class="doc-facts">
+          <div>
+            <dt>Related roles</dt>
+            <dd>
+              <ul class="role-list">
+                {field.roles.map((role) => <li>{role}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="band wrap" aria-labelledby="evidence-label">
+      <h2 id="evidence-label" class="band-title">Related work I’ve done</h2>
+      <div class="evidence">
+        {
+          field.evidence.map((e) => (
+            <div>
+              <h3>{e.heading}</h3>
+              <p>{e.text}</p>
+              {e.link && (
+                <a class="more" href={e.link.href}>
+                  {e.link.label}
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
+      <p class="background"><strong>Where this experience comes from.</strong> {field.background}</p>
+    </section>
+
+    <Contact />
+  </main>
+
+  <Footer />
+</Layout>

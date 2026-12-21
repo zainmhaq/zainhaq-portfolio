@@ -1,9 +1,9 @@
-"""Build the site's link-preview image from Atkinson Hyperlegible Next.
+"""Build the site's link-preview image from the site's own fonts.
 
 LinkedIn, Slack, and most chat apps show this image when someone shares a
 link to the site (the og:image tag in src/layouts/Layout.astro). It's a
-1200 x 630 px title card set like the home page: name, role, a rule, and the
-address. Text stays well inside the edges because LinkedIn crops previews
+1200 x 630 px title card set like the home page: name, what Zain does, and the
+address, on the pine header color. Text stays well inside the edges because LinkedIn crops previews
 slightly to 1.91:1.
 
 Output: public/og-image.png
@@ -13,8 +13,8 @@ Setup and usage, from the repository root (same environment as the favicon):
   .venv-scripts/bin/pip install -r scripts/requirements.txt
   .venv-scripts/bin/python scripts/og-image/build.py
 
-Atkinson Hyperlegible Next is licensed under the SIL Open Font License 1.1,
-which permits artwork made from its glyphs.
+Besley and Atkinson Hyperlegible Next are licensed under the SIL Open Font
+License 1.1, which permits artwork made from their glyphs.
 """
 
 import io
@@ -25,30 +25,31 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
-FONT = ROOT / "node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2"
+FONTS = ROOT / "node_modules/@fontsource-variable"
+BESLEY = FONTS / "besley/files/besley-latin-wght-normal.woff2"
+ATKINSON = FONTS / "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2"
 OUT = ROOT / "public/og-image.png"
 
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 96
 
 # Site tokens (src/styles/global.css, light theme).
-PAPER = "#ffffff"
-INK = "#1a1a1a"
-INK_2 = "#4d4d4d"
-BLUE = "#2342b5"
+PINE = "#1d3b31"
+ON_PINE = "#ffffff"
+ON_PINE_2 = "#d3dfd8"
+MARK = "#ffe45c"
 
-# Text, weight, size, colour, baseline. Weights match the site: 760 for the
-# name (the headline weight), 400 for body text, 700 for labels.
+# Text, font, weight, size, colour, baseline.
 LINES = [
-    ("Zain Haq", 760, 120, INK, 262),
-    ("Technical Writer at Amazon", 400, 46, INK_2, 338),
-    ("zainmhaq.com", 700, 34, BLUE, 512),
+    ("Zain Haq", BESLEY, 600, 128, ON_PINE, 250),
+    ("Writing, content strategy,", ATKINSON, 400, 50, ON_PINE_2, 346),
+    ("and AI review tools", ATKINSON, 400, 50, ON_PINE_2, 410),
+    ("zainmhaq.com", ATKINSON, 700, 36, MARK, 534),
 ]
-RULE_Y = 432  # the same full-width block line that separates sections on the site
 
 
-def typeface(weight):
-    font = instantiateVariableFont(TTFont(FONT), {"wght": weight})
+def typeface(path, weight):
+    font = instantiateVariableFont(TTFont(path), {"wght": weight})
     font.flavor = None
     buf = io.BytesIO()
     font.save(buf)
@@ -63,10 +64,10 @@ def color(value):
 def build():
     surface = skia.Surface(WIDTH, HEIGHT)
     canvas = surface.getCanvas()
-    canvas.clear(color(PAPER))
+    canvas.clear(color(PINE))
 
-    for text, weight, size, ink, baseline in LINES:
-        font = skia.Font(typeface(weight), size)
+    for text, path, weight, size, ink, baseline in LINES:
+        font = skia.Font(typeface(path, weight), size)
         font.setSubpixel(True)
         font.setEdging(skia.Font.Edging.kSubpixelAntiAlias)
         # Shaped text applies the font's kerning. The blob's origin is the top
@@ -74,8 +75,6 @@ def build():
         blob = skia.TextBlob.MakeFromShapedText(text, font)
         ascent = -font.getMetrics().fAscent
         canvas.drawTextBlob(blob, MARGIN, baseline - ascent, skia.Paint(Color=color(ink), AntiAlias=True))
-
-    canvas.drawRect(skia.Rect.MakeXYWH(MARGIN, RULE_Y, WIDTH - 2 * MARGIN, 2), skia.Paint(Color=color(INK)))
 
     OUT.write_bytes(bytes(surface.makeImageSnapshot().encodeToData(skia.kPNG, 100)))
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")

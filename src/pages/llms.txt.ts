@@ -1,25 +1,34 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { CONTACT } from '../site';
+import { FIELDS } from '../data/fields';
+import { CONTACT, DESCRIPTION, TAGLINE } from '../site';
 
 // llms.txt — a curated map of this site for AI agents.
 // Spec: https://llmstxt.org/
 export const GET: APIRoute = async ({ site }) => {
   const base = (site ?? new URL('https://zainmhaq.com')).href.replace(/\/$/, '');
   const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
+  const projects = await getCollection('projects');
 
   const lines = [
-    '# Zain Haq · Technical Writer',
+    `# Zain Haq · ${TAGLINE}`,
     '',
-    '> Portfolio of Zain Haq, a technical writer at Amazon with more than seven years of',
-    '> experience documenting APIs, developer tools, and cloud platforms. He also',
-    '> builds AI tools for documentation quality, including a VS Code extension and CLI that',
-    '> score documentation drafts for editorial quality and technical accuracy. He previously led',
-    '> the docs platform migration to Docusaurus at H2O.ai. Based in Seattle, WA. Contact:',
+    `> ${DESCRIPTION} His current title is Technical Writer. He previously led the`,
+    '> documentation platform migration to Docusaurus at H2O.ai. Contact:',
     `> ${CONTACT.email}.`,
     '',
-    'Writing samples use fictional company and product names; the technical content is',
-    'representative of published documentation. Each sample is available as raw Markdown.',
+    'Writing samples of published documentation use fictional company and product names; the',
+    'technical content is representative of the published versions.',
+    '',
+    '## Case studies',
+    '',
+    ...projects.map((p) => `- [${p.data.title}](${base}/work/${p.id}.md): ${p.data.summary}`),
+    '',
+    '## Fields',
+    '',
+    ...FIELDS.map(
+      (f) => `- [${f.title}](${base}/fields/${f.slug}/): ${f.summary} Related roles: ${f.roles.join(', ')}.`
+    ),
     '',
     '## Writing samples',
     '',
@@ -29,8 +38,8 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Optional',
     '',
-    `- [Full portfolio content](${base}/llms-full.txt): all writing samples concatenated as one file`,
-    `- [Home page](${base}/): work, approach, background, and contact details`,
+    `- [Full portfolio content](${base}/llms-full.txt): everything above in one file`,
+    `- [Home page](${base}/): selected work, fields, background, and contact details`,
     `- [Resume](${base}${CONTACT.resume}): one-page PDF`,
     `- [LinkedIn](${CONTACT.linkedin}): professional profile`,
     `- [GitHub](${CONTACT.github}): code, including this site's source`,

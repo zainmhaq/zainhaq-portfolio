@@ -1,36 +1,32 @@
 ---
-title: "AI-powered documentation quality scoring tool: social media post"
-summary: A public-facing explanation of an internal AI documentation tool and the decisions behind it.
+title: "Doc Health: social media post"
+summary: A short, public explanation of an internal AI review tool and the decisions behind it.
 docType: Social media post
-audience: Hiring managers, content leads, and technical writing teams
-purpose: Shows how I explain an internal documentation tool in a concise, public-facing format.
-note: This is a portfolio writing sample based on an internal documentation tool I built.
+audience: Hiring managers, content leads, and writing teams
+purpose: Explains an internal AI review tool, and the decisions behind it, to readers outside the company.
+note: This is a portfolio writing sample based on an internal documentation tool I built. It leaves out internal systems and results.
 highlights:
-  - Explains an internal tool to readers outside the company
-  - "Explains design trade-offs: selective AI use, cost, calibration against human review"
-  - Presents AI as a review aid rather than a replacement for editorial judgment
+  - Explains a specialized tool without assuming the reader knows the field
+  - "Gives the reasons behind the design: evidence for each finding, a second check, and no power to block"
+  - Presents AI as a review aid and leaves the decision to a person
 pdf: ai-documentation-quality-scoring-tool-social-post.pdf
 order: 4
 ---
 
-AI has made it easier for teams to create more documentation, but harder to keep it accurate, consistent, and useful.
+AI has made it easier to write more documentation. It hasn't made it easier to know which of it is right.
 
-Documentation often draws on input from product managers, engineers, solutions architects, support engineers, and technical writers. More drafts mean more source material to check and more chances for small issues to slip through.
+I kept seeing that problem in review, so I built a tool for it while working as a technical writer at Amazon.
 
-I kept seeing that pattern in review, so I built an AI-powered documentation quality scoring tool while working as a technical writer at Amazon.
+The first version was a VS Code extension that scored one draft at a time. It was useful, but a score didn't tell a team which of its published guides needed work, or what to do next.
 
-I first built it as a VS Code extension for Markdown drafts. Each document received a score out of 5, along with the issues behind the score.
+So I built Doc Health.
 
-The score combined writing quality with technical accuracy, including unclear structure, long sentences, inconsistent terms, missing context, and claims that seemed to conflict with approved source material.
+It reads a team's guides and gives each one a status in plain words: At risk, Needs attention, or Healthy. The most urgent guides come first. Each finding shows the exact text, what's wrong, and a suggested fix.
 
-Because cost mattered, I used Claude Sonnet selectively and reserved AI review for the checks where it added the most value.
+Three decisions matter most to me:
 
-I didn't build the tool to replace peer review. The goal was to give reviewers a better starting point. I tested the scores against documents I had already reviewed by hand, then adjusted the scoring until the feedback matched the main issues a strong reviewer would catch.
+- **Every finding needs a quote.** If the quoted text isn't in the guide, the finding is rejected.
+- **Every finding gets a second look.** A separate AI call rereads the guide and can revise or reject what the first one said.
+- **It only gives advice.** It never edits a guide, and it never stops anyone from publishing.
 
-Later, I added a CLI version for batch scoring web pages and Word documents. That moved the tool beyond individual Markdown drafts and made it useful for assessing documentation quality at a larger scale.
-
-The tool also made documentation quality easier to see. Teams could spot weak docs faster, compare quality across formats, and decide what to fix first.
-
-## Why this sample matters
-
-This sample shows how I turn an internal documentation tool into concise, audience-aware content. It explains the problem, design choices, and workflow value without relying on proprietary implementation details.
+AI can read every guide a team has. It still takes a person to decide what's true, what matters, and what to change.

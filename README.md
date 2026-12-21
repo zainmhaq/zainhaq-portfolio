@@ -76,8 +76,8 @@ src/pages/index.astro  <- home page
 src/pages/work/        <- sample and case study pages + raw Markdown routes
 src/pages/fields/      <- area page template
 src/pages/llms.txt.ts  <- llms.txt for AI agents
-src/components/        <- nav, footer, structure strips, Doc Health illustration
-src/structure.ts       <- reads a document's blocks for the structure strips
+src/components/        <- nav, footer, document drawings, Doc Health illustration
+src/structure.ts       <- reads a document's blocks and sets them in columns for the drawings
 src/fonts/             <- web fonts and their license
 src/styles/global.css  <- design system (light/dark themes)
 scripts/               <- favicon and link-preview image generators (Python, dev only)
@@ -86,12 +86,12 @@ public/samples/        <- PDF versions of samples
 
 ## Design notes
 
-The design follows the International Typographic Style: a fixed grid, asymmetric layout, one sans serif, and content before decoration. One element, the structure strip, takes its cue from the information graphics of The Designers Republic.
+The design follows the International Typographic Style: a fixed grid, asymmetric layout, one sans serif, and content before decoration. One element, the document drawing, takes its cue from The Designers Republic.
 
 - Type: one family in two weights. Heros Web is a Latin subset of TeX Gyre Heros, the GUST e-foundry's free counterpart to Helvetica (GUST Font License, in `src/fonts/`). `scripts/fonts/build.py` makes the subset. Atkinson Hyperlegible Mono sets code, because it separates similar characters such as `0` and `O`.
 - Color: black on white, and one signal color (`#ff4d1a`). The signal color appears only in graphics, never as text, because it doesn't have enough contrast for small text. The dark theme follows the system setting and can be toggled.
-- Layout: a label rail and a content column, separated by heavy rules. Running text stays at about 70 characters per line.
-- Structure strips: each strip is drawn at build time from a document's own headings, text, lists, tables, and code. Widths follow word counts. Don't use the patterns as decoration elsewhere.
+- Layout: twelve columns of 64 px with 32 px between them, so at full width the main edges fall on 96 px intervals. Labels take three columns and content takes nine. Inside the content, tables, lists, facts, and the Doc Health illustration break on the same columns. Running text is six columns wide, about 65 characters. The proportions are whole numbers of columns; don't add golden-ratio sizes, because research finds no consistent preference for them.
+- Document drawings: each one is set at build time from a document's own headings, text, lists, tables, and code, on one square module with only right angles and 45 degree cuts. Text is a solid block, a list is a bullet and a bar, a table is its columns, code is hatched line by line, and a heading is a pointed tag. A module is 4 px at full size, so two columns of the drawing match one column of the page. Every shape must come from the text. Don't use the forms as decoration elsewhere.
 - Status marks in the Doc Health illustration are filled, half-filled, crossed, or outlined. The word always appears beside the mark.
 - Copy: dry and factual. State what was done, for whom, and with what result. Avoid slogans, rhetorical questions, and commentary on job titles. Every claim must trace to the resume, a sample, or Doc Health.
 - Avoid rounded cards, gradients, icon rows, small uppercase labels, numbered sections, and scroll animations.

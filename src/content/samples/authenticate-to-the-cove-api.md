@@ -7,7 +7,7 @@ purpose: Describes how to generate API credentials, exchange them for OAuth 2.0 
 note: Company, product, and endpoint names are fictional. The technical content is representative of the published version.
 highlights:
   - Task-based structure that layers concepts before procedures
-  - "Security guidance beyond the happy path: least privilege, caching, encryption, credential rotation"
+  - "Security guidance: least privilege, caching, encryption, and credential deletion"
   - Request and response references with error codes, in four languages
 pdf: authenticate-to-the-cove-api.pdf
 order: 1

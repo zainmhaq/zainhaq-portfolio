@@ -90,7 +90,7 @@ The site presents Zain as someone who writes, organizes, and builds, not as one 
 - Color: pine (`#1d3b31`) comes from the portrait. Yellow (`#ffe45c`) is the highlighter. It marks quoted evidence, the main button, and the contact band. The dark theme follows the system setting and can be toggled.
 - Layout: full-width bands of color with one centered column. Status is always written in words, never shown by color alone.
 - Avoid: rounded card grids, icon rows, gradients, small uppercase labels above headings, numbered sections, and scroll animations. They make a site look generated.
-- Copy: plain sentences and specific facts. Every claim must trace to the resume, a sample, or Doc Health.
+- Copy: dry, professional, and understated. Plain sentences and specific facts, with no slogans, rhetorical questions, or grandstanding. Every claim must trace to the resume, a sample, or Doc Health.
 - Code blocks use the `github-light-high-contrast` and `github-dark-default` Shiki themes. Wide tables are wrapped in a focusable region (a small rehype plugin in `astro.config.mjs`) so they can be scrolled with a keyboard.
 - `src/pages/404.astro` is the page GitHub Pages shows for any address that doesn't exist.
 - No JavaScript frameworks, no analytics, no cookies. A print stylesheet lets reviewers print samples to mark up.

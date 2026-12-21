@@ -8,11 +8,13 @@ interface Props {
 const items = Astro.props.headings.filter((h) => h.depth === 2);
 ---
 
-<div>
+<div class="block-rail doc-rail">
   {
-    items.length > 1 && (
+    items.length > 1 ? (
       <nav class="toc" aria-labelledby="toc-label">
-        <h2 id="toc-label">On this page</h2>
+        <p id="toc-label" class="block-label">
+          On this page
+        </p>
         <ul>
           {items.map((h) => (
             <li>
@@ -21,6 +23,8 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
           ))}
         </ul>
       </nav>
+    ) : (
+      <p class="block-label">Text</p>
     )
   }
 </div>

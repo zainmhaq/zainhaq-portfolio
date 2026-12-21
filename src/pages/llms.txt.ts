@@ -13,9 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     `# Zain Haq · ${TAGLINE}`,
     '',
-    `> ${DESCRIPTION} His current title is Technical Writer. He previously led the`,
-    '> documentation platform migration to Docusaurus at H2O.ai. Contact:',
-    `> ${CONTACT.email}.`,
+    `> ${DESCRIPTION} Contact: ${CONTACT.email}.`,
     '',
     'Writing samples of published documentation use fictional company and product names; the',
     'technical content is representative of the published versions.',
@@ -24,10 +22,10 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...projects.map((p) => `- [${p.data.title}](${base}/work/${p.id}.md): ${p.data.summary}`),
     '',
-    '## Fields',
+    '## Areas of work',
     '',
     ...FIELDS.map(
-      (f) => `- [${f.title}](${base}/fields/${f.slug}/): ${f.summary} Related roles: ${f.roles.join(', ')}.`
+      (f) => `- [${f.title}](${base}/fields/${f.slug}.md): ${f.summary} Related roles: ${f.roles.join(', ')}.`
     ),
     '',
     '## Writing samples',
@@ -39,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Optional',
     '',
     `- [Full portfolio content](${base}/llms-full.txt): everything above in one file`,
-    `- [Home page](${base}/): selected work, fields, background, and contact details`,
+    `- [Home page](${base}/): projects, samples, experience, and contact details`,
     `- [Resume](${base}${CONTACT.resume}): one-page PDF`,
     `- [LinkedIn](${CONTACT.linkedin}): professional profile`,
     `- [GitHub](${CONTACT.github}): code, including this site's source`,

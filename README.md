@@ -1,8 +1,8 @@
 # Portfolio — zainmhaq.com
 
-Personal portfolio site for Zain Haq: writing, content strategy, and AI review tools. Built with Astro, deployed to GitHub Pages.
+Personal portfolio site for Zain Haq: documentation, content strategy, and knowledge systems. Built with Astro, deployed to GitHub Pages.
 
-Writing samples are Markdown files rendered as native HTML pages (docs-as-code), with PDF downloads and machine-readable twins for AI agents (`/llms.txt`, `/llms-full.txt`, and a raw `.md` route per sample).
+Writing samples are Markdown files rendered as native HTML pages (docs-as-code), with PDF downloads and machine-readable twins for AI agents (`/llms.txt`, `/llms-full.txt`, and a `.md` version of each sample, case study, and area page, linked from the page's `<head>`).
 
 ## Add or update a writing sample
 
@@ -36,9 +36,9 @@ Edit `src/content/projects/doc-health.md`. The page, its Markdown copy, and the 
 
 This repository is public. Don't add internal system names, results, or real guide content to it.
 
-## Add or update a field page
+## Add or update an area of work
 
-Each field page shows the work that relates to one group of roles, so you can link to it from an application. Edit `src/data/fields.ts`. The page at `/fields/<slug>/`, the home page row, the sitemap, and `llms.txt` update from that file. List only work you've done, and use `background` to say where the experience comes from.
+Each area page lists the projects, documents, and experience that relate to one group of roles, so you can link to it from an application. Edit `src/data/fields.ts`. The page at `/fields/<slug>/`, its Markdown copy, the home page row, the sitemap, and `llms.txt` update from that file. List only work you've done.
 
 ## Local development
 
@@ -49,10 +49,10 @@ npm run dev
 
 ## Regenerate the favicon and link-preview image
 
-Two Python scripts build the site's generated images from the font outlines in `node_modules`. They're for local development only; the deploy doesn't run them, so commit their output.
+Two Python scripts build the site's generated images. They're for local development only; the deploy doesn't run them, so commit their output.
 
 - `scripts/favicon/build.py` writes `public/favicon.svg`, `public/favicon.ico` (16, 32, and 48 px), and `public/apple-touch-icon.png` (180 px). Its fit and hints are reviewed design decisions, so a normal run reproduces the same files. Run it with `--search` to re-fit the mark after a font update; it stops with an error if its hints no longer match the outlines.
-- `scripts/og-image/build.py` writes `public/og-image.png`, the 1200 x 630 px image LinkedIn, Slack, and other apps show when someone shares a link to the site. Rerun it if your name or role changes.
+- `scripts/og-image/build.py` writes `public/og-image.png`, the 1200 x 630 px image LinkedIn, Slack, and other apps show when someone shares a link to the site. Rerun it if the tagline changes.
 
 ```bash
 python3 -m venv .venv-scripts
@@ -70,13 +70,15 @@ Push to `main`. The GitHub Action at `.github/workflows/deploy.yml` builds and d
 ```
 src/content/samples/   <- writing samples (Markdown + frontmatter)
 src/content/projects/  <- case studies (Markdown + frontmatter)
-src/data/fields.ts     <- field pages: roles, evidence, and background
+src/data/fields.ts     <- areas of work: roles and evidence
 src/content.config.ts  <- content collection schemas
 src/pages/index.astro  <- home page
 src/pages/work/        <- sample and case study pages + raw Markdown routes
-src/pages/fields/      <- field page template
+src/pages/fields/      <- area page template
 src/pages/llms.txt.ts  <- llms.txt for AI agents
-src/components/        <- nav, footer, contact band, Doc Health illustration
+src/components/        <- nav, footer, structure strips, Doc Health illustration
+src/structure.ts       <- reads a document's blocks for the structure strips
+src/fonts/             <- web fonts and their license
 src/styles/global.css  <- design system (light/dark themes)
 scripts/               <- favicon and link-preview image generators (Python, dev only)
 public/samples/        <- PDF versions of samples
@@ -84,13 +86,16 @@ public/samples/        <- PDF versions of samples
 
 ## Design notes
 
-The site presents Zain as someone who writes, organizes, and builds, not as one job title. The home page leads with what he does, shows a working illustration of Doc Health in the first section, and links to the field pages.
+The design follows the International Typographic Style: a fixed grid, asymmetric layout, one sans serif, and content before decoration. One element, the structure strip, takes its cue from the information graphics of The Designers Republic.
 
-- Type: Besley for headings and quoted evidence. It's a Clarendon, a style made to pick out the important word on a page of text. Atkinson Hyperlegible Next sets everything else, and Atkinson Hyperlegible Mono sets code. All three are variable fonts, self-hosted through Fontsource.
-- Color: pine (`#1d3b31`) comes from the portrait. Yellow (`#ffe45c`) is the highlighter. It marks quoted evidence, the main button, and the contact band. The dark theme follows the system setting and can be toggled.
-- Layout: full-width bands of color with one centered column. Status is always written in words, never shown by color alone.
-- Avoid: rounded card grids, icon rows, gradients, small uppercase labels above headings, numbered sections, and scroll animations. They make a site look generated.
-- Copy: dry, professional, and understated. Plain sentences and specific facts, with no slogans, rhetorical questions, or grandstanding. Every claim must trace to the resume, a sample, or Doc Health.
+- Type: one family in two weights. Heros Web is a Latin subset of TeX Gyre Heros, the GUST e-foundry's free counterpart to Helvetica (GUST Font License, in `src/fonts/`). `scripts/fonts/build.py` makes the subset. Atkinson Hyperlegible Mono sets code, because it separates similar characters such as `0` and `O`.
+- Color: black on white, and one signal color (`#ff4d1a`). The signal color appears only in graphics, never as text, because it doesn't have enough contrast for small text. The dark theme follows the system setting and can be toggled.
+- Layout: a label rail and a content column, separated by heavy rules. Running text stays at about 70 characters per line.
+- Structure strips: each strip is drawn at build time from a document's own headings, text, lists, tables, and code. Widths follow word counts. Don't use the patterns as decoration elsewhere.
+- Status marks in the Doc Health illustration are filled, half-filled, crossed, or outlined. The word always appears beside the mark.
+- Copy: dry and factual. State what was done, for whom, and with what result. Avoid slogans, rhetorical questions, and commentary on job titles. Every claim must trace to the resume, a sample, or Doc Health.
+- Avoid rounded cards, gradients, icon rows, small uppercase labels, numbered sections, and scroll animations.
 - Code blocks use the `github-light-high-contrast` and `github-dark-default` Shiki themes. Wide tables are wrapped in a focusable region (a small rehype plugin in `astro.config.mjs`) so they can be scrolled with a keyboard.
+- The favicon is "zh" in Atkinson Hyperlegible Next, fitted to a 16 px grid.
 - `src/pages/404.astro` is the page GitHub Pages shows for any address that doesn't exist.
 - No JavaScript frameworks, no analytics, no cookies. A print stylesheet lets reviewers print samples to mark up.

@@ -3,7 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Contact from '../../components/Contact.astro';
+import Structure from '../../components/Structure.astro';
 import Toc from '../../components/Toc.astro';
 import DocHealthFigure from '../../components/DocHealthFigure.astro';
 
@@ -18,13 +18,17 @@ const { data } = project;
   description={data.summary}
   path="/work/doc-health/"
   ogType="article"
+  markdown="/work/doc-health.md"
 >
   <Nav />
 
-  <main id="main">
-    <header class="on-pine">
-      <div class="doc-header wrap">
-        <p class="doc-position"><a href="/#work">All work</a></p>
+  <main id="main" class="page">
+    <header class="doc-header block-grid">
+      <div class="block-rail doc-position">
+        <p>Case study</p>
+        <p><a href="/#projects">All projects</a></p>
+      </div>
+      <div class="block-body">
         <h1 class="doc-title">{data.title}</h1>
         <p class="doc-lede">{data.purpose}</p>
         <dl class="doc-facts">
@@ -40,25 +44,32 @@ const { data } = project;
       </div>
     </header>
 
-    <section class="on-wash" aria-labelledby="notes-label">
-      <div class="notes wrap split">
-        <h2 id="notes-label">About this case study</h2>
+    <Structure
+      class="doc-strip"
+      bodies={[project.body]}
+      label="A drawing of this document's structure, showing its headings, text, lists, tables, and code."
+    />
+
+    <section class="block block-grid reviewer-notes" aria-labelledby="notes-label">
+      <h2 id="notes-label" class="block-label">Notes</h2>
+      <div class="block-body">
         <p>{data.note}</p>
       </div>
     </section>
 
-    <div class="wrap doc-figure">
-      <DocHealthFigure />
-    </div>
+    <section class="block block-grid" aria-labelledby="example-label">
+      <h2 id="example-label" class="block-label">Example</h2>
+      <div class="block-body">
+        <DocHealthFigure />
+      </div>
+    </section>
 
-    <div class="doc-grid wrap">
+    <div class="block block-grid doc">
       <Toc headings={headings} />
-      <article class="prose">
+      <article class="block-body prose">
         <Content />
       </article>
     </div>
-
-    <Contact />
   </main>
 
   <Footer />

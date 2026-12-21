@@ -2,8 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Contact from '../../components/Contact.astro';
-import { FIELDS } from '../../data/fields';
+import { FIELDS, INDUSTRIES } from '../../data/fields';
+import { CONTACT } from '../../site';
 
 export function getStaticPaths() {
   return FIELDS.map((field) => ({ params: { slug: field.slug }, props: { field } }));
@@ -16,15 +16,19 @@ const { field } = Astro.props;
   title={`${field.title} · Zain Haq`}
   description={field.summary}
   path={`/fields/${field.slug}/`}
+  markdown={`/fields/${field.slug}.md`}
 >
   <Nav />
 
-  <main id="main">
-    <header class="on-pine">
-      <div class="doc-header wrap">
-        <p class="doc-position"><a href="/#fields">All fields</a></p>
+  <main id="main" class="page">
+    <header class="doc-header block-grid">
+      <div class="block-rail doc-position">
+        <p>Area of work</p>
+        <p><a href="/#areas">All areas</a></p>
+      </div>
+      <div class="block-body">
         <h1 class="doc-title">{field.title}</h1>
-        <p class="doc-lede">{field.intro}</p>
+        <p class="doc-lede">{field.summary}</p>
         <dl class="doc-facts">
           <div>
             <dt>Related roles</dt>
@@ -34,31 +38,40 @@ const { field } = Astro.props;
               </ul>
             </dd>
           </div>
+          <div>
+            <dt>Industry experience</dt>
+            <dd>{INDUSTRIES}</dd>
+          </div>
         </dl>
       </div>
     </header>
 
-    <section class="band wrap" aria-labelledby="evidence-label">
-      <h2 id="evidence-label" class="band-title">Related work</h2>
-      <div class="evidence">
+    <section class="block block-grid" aria-labelledby="evidence-label">
+      <h2 id="evidence-label" class="block-label">Relevant work</h2>
+      <div class="block-body">
         {
           field.evidence.map((e) => (
-            <div>
+            <div class="job">
               <h3>{e.heading}</h3>
               <p>{e.text}</p>
               {e.link && (
-                <a class="more" href={e.link.href}>
-                  {e.link.label}
-                </a>
+                <p class="project-link">
+                  <a href={e.link.href}>{e.link.label}</a>
+                </p>
               )}
             </div>
           ))
         }
       </div>
-      <p class="background"><strong>Background.</strong> {field.background}</p>
     </section>
 
-    <Contact />
+    <section class="block block-grid" aria-labelledby="contact-label">
+      <h2 id="contact-label" class="block-label">Contact</h2>
+      <ul class="block-body link-list">
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a href={CONTACT.resume}>Resume (PDF)</a></li>
+      </ul>
+    </section>
   </main>
 
   <Footer />

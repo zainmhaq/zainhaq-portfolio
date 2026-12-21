@@ -1,8 +1,5 @@
 ---
-import '@fontsource-variable/atkinson-hyperlegible-next';
-import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '@fontsource-variable/atkinson-hyperlegible-mono';
-import '@fontsource-variable/besley';
 import '../styles/global.css';
 import { TAGLINE } from '../site';
 
@@ -11,11 +8,20 @@ interface Props {
   description: string;
   path?: string;
   ogType?: 'website' | 'article';
+  /** Address of the page's Markdown version, for AI tools. */
+  markdown?: string;
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
 }
 
-const { title, description, path = '/', ogType = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  path = '/',
+  ogType = 'website',
+  markdown,
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(path, Astro.site);
 // Link-preview image for LinkedIn, Slack, and other apps; built by scripts/og-image/build.py.
 const ogImage = new URL('/og-image.png', Astro.site);
@@ -40,12 +46,13 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`Zain Haq. ${TAGLINE}.`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1d3b31" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a332a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111" />
     <!-- sizes="32x32" keeps Chrome from preferring the ICO over the SVG. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Markdown" />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <slot name="head" />
     <script is:inline>

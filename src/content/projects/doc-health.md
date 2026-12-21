@@ -1,73 +1,71 @@
 ---
 title: Doc Health
-summary: An app that uses AI to review a team's guides, show which ones need attention, and support each finding with an exact quote.
-purpose: I built Doc Health to show a team which of its guides need attention and what to fix first.
+summary: An application that reviews a documentation library with AI, ranks guides by urgency, and supports each finding with a quotation.
+purpose: An application that reviews a documentation library with AI, ranks guides by urgency, and supports each finding with a quotation from the text.
 facts:
-  - label: My role
-    value: Designer and builder
-  - label: Made for
-    value: Writers and the managers of documentation teams
-  - label: Reviewer
-    value: Claude, with fixed instructions and no access to tools
+  - label: Role
+    value: Design and development
+  - label: Users
+    value: Writers and documentation managers
+  - label: Model
+    value: Claude
   - label: Status
     value: In development
-note: I built this tool while working at Amazon. This page describes the version I'm finishing now. It leaves out internal systems and results, and the guides in the illustration are made up.
+note: Developed at Amazon. This page describes the version now being completed. Internal systems and results are omitted, and the guides in the illustration are fictional.
 ---
 
-## The problem
+## Background
 
-AI helps teams produce more documentation, which leaves more of it to review. A well-written guide can still contain an unclear step, two sections that disagree, or an undefined term.
+AI helps teams produce more documentation, which leaves more of it to review. A well-written guide can still contain a step that cannot be followed, sections that contradict each other, or terms that are never defined.
 
-I first built a VS Code extension that scored one draft at a time. The score helped a writer assess a draft, but it didn't show a team which published guides needed work, or why. Doc Health provides that view.
+The first version of this tool was a VS Code extension that scored one draft at a time. It helped individual writers but did not show a team which published guides needed work. Doc Health extends the review to the full library.
 
-## What a team sees
+## Interface
 
-Doc Health opens on one page in a browser. Each guide has a status in words: **At risk**, **Needs attention**, or **Healthy**. The most urgent guides come first, and each row names the one finding to look at first.
+Doc Health presents one page per documentation library. Each guide has one of three statuses: **At risk**, **Needs attention**, or **Healthy**. The most urgent guides appear first, each with its most important finding.
 
-A guide's own page lists its findings. Each one shows the quoted text, what's wrong, and a suggested fix. The writer can open a working session on a finding, get an edit to copy, and decide whether to use it. Doc Health never changes a guide itself.
+A guide's page lists its findings. Each finding includes the quoted text, an explanation, and a suggested correction. Writers can request a proposed edit and copy it. Doc Health does not modify source files.
 
-Writers can also answer "Was this right?" for a finding. Their answers show how accurate the reviewer is for each kind of problem. If one kind of check isn't accurate enough, I can turn it off.
+Writers can also record whether a finding was correct. The responses measure accuracy for each type of check, and the design disables checks that fall below the required accuracy.
 
-## How a review works
+## Review process
 
-1. Doc Health checks whether a guide, or a source it must match, has changed. If nothing has changed, the last result stands.
-2. An AI reviewer reads the guide against nine areas, such as whether a procedure can be followed.
-3. The reviewer must support each finding with an exact quote. The code rejects an answer if its quote isn't in the guide.
-4. A second, separate AI call rereads the guide and confirms, revises, or rejects each finding.
-5. A scorer turns the findings that remain into a status.
+1. Doc Health identifies guides that have changed, or whose source documents have changed, since the last review.
+2. An AI reviewer evaluates each guide in nine areas, such as whether its procedures can be followed.
+3. The application verifies that every quotation appears in the guide and rejects responses that fail this test.
+4. A second, independent AI call confirms, revises, or rejects each finding.
+5. A scoring component converts the remaining findings into a status.
 
-Each guide can be linked to its sources of truth: the documents or code files it must match. When a source changes, Doc Health checks the guide again, even if the guide's own text is the same.
+## Design principles
 
-## Design decisions
+| Principle | Implementation |
+|---|---|
+| Findings are advisory | The page states that AI produced the results. Findings never block publication. |
+| Evidence is separate from scoring | Each review is stored as a permanent record. Scoring rules are versioned and can be reapplied to past reviews without new AI calls. |
+| Results account for variation | AI results vary between runs, so a guide is reported as worse only if its text has also changed. |
+| Incomplete reviews are disclosed | A guide that could not be reviewed is labeled "Not scanned", with the reason. |
+| Results support follow-up | The page identifies who last changed a guide and counts the findings that have been corrected. |
 
-### Results are advisory
+## Measures of success
 
-AI findings can be wrong. Doc Health states on the page that an AI wrote the results, and it can't stop anyone from publishing.
+Three measures show whether Doc Health is accurate, consistent, and useful.
 
-### Evidence is separate from scoring
+| Goal | Measure |
+|---|---|
+| Accurate findings | The share of findings that writers mark as correct, for each type of check |
+| Consistent results | The number of guides whose status changes when the same text is reviewed again |
+| Improved guides | The number of findings corrected since the previous review |
 
-Each review is saved as a record that never changes. A separate, versioned scorer reads that record and sets the status. If I improve the scoring, I can apply it to old reviews without paying for new AI calls, and I can trace why a status moved.
+The design tests each change to the AI reviewer against findings that writers have already assessed. This page defines the measures and does not report results.
 
-### Results account for variation
+## Scope
 
-Two AI reviews of the same text can differ. Doc Health says a guide "got worse" only when the guide's text has changed too. The numeric score stays hidden until testing shows that it holds steady.
+The following features were considered and excluded:
 
-### Incomplete reviews are reported
+- Rankings of individual writers
+- Document age as a measure of quality
+- Rule-based style and link checks, which other tools provide
+- Automatic edits to source files
+- Automatic tickets for every finding
 
-If a review doesn't finish, the guide reads "Not scanned", with the reason in a plain sentence. A failed review never appears as a zero or as a healthy result.
-
-### The design supports follow-through
-
-Doc Health is built around a short loop: show who last changed the guide, make the fix easy to copy, and count the findings that were fixed.
-
-## What I left out
-
-- **Leaderboards.** Rankings would put writers who take on difficult guides at a disadvantage.
-- **Document age as a measure of quality.** Age alone doesn't show whether a guide is correct.
-- **Fixed style and link checks.** Existing tools do this well and can run alongside Doc Health.
-- **Automatic edits.** A person who knows the product should approve every change.
-- **A ticket for every finding.** A long queue can obscure the most important work.
-
-## What this work involved
-
-I researched how similar tools are designed and run, chose what to build, wrote the reviewer's instructions and the interface text, and set up the tests that decide when a result is reliable enough to show.
+A numeric score is calculated but not displayed. It will appear only after testing shows that repeated reviews of the same text produce consistent results.

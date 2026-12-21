@@ -1,6 +1,6 @@
 ---
-// A working illustration of Doc Health with made-up guides. Without
-// JavaScript, the first guide’s finding is shown.
+// An illustration of Doc Health with fictional guides. Without JavaScript,
+// the first guide's finding is shown.
 type Status = 'risk' | 'attention' | 'healthy' | 'unknown';
 
 const WORDS: Record<Status, string> = {
@@ -13,57 +13,46 @@ const WORDS: Record<Status, string> = {
 interface Guide {
   name: string;
   status: Status;
-  first: string;
-  severity?: string;
-  before?: string;
+  finding: string;
   quote?: string;
-  after?: string;
-  wrong?: string;
+  problem?: string;
   fix?: string;
-  message?: string;
 }
 
 const guides: Guide[] = [
   {
     name: 'Issue a customer refund',
     status: 'risk',
-    first: "Step 4 can’t be followed",
-    severity: 'High finding in step 4',
-    before: 'Check the order total. ',
+    finding: 'High severity, step 4',
     quote: 'Approve the refund once the correct form is on file.',
-    after: ' Then notify the customer.',
-    wrong: "The guide never says which form is correct or where to find it. A new team member can’t finish this step.",
-    fix: 'Name the form, link to it, and say who files it.',
+    problem: 'The guide does not identify the form or its location. The step cannot be completed.',
+    fix: 'Name the form, link to it, and state who files it.',
   },
   {
     name: 'New hire onboarding',
     status: 'attention',
-    first: 'Two sections give different deadlines',
-    severity: 'Medium finding in “Your first week”',
+    finding: 'Medium severity, “Your first week”',
     quote: 'Complete security training by the end of your first week.',
-    wrong: 'The checklist at the end of the guide gives 30 days for the same training.',
-    fix: 'Confirm the deadline, then use the same one in both places.',
+    problem: 'The checklist in the same guide allows 30 days for this training.',
+    fix: 'Confirm the deadline and use it in both sections.',
   },
   {
     name: 'Authenticate to the orders API',
     status: 'attention',
-    first: 'A limit is mentioned but never given',
-    severity: 'Medium finding in “Access tokens”',
+    finding: 'Medium severity, “Access tokens”',
     quote: 'Request a new token before the current one expires.',
-    wrong: "The guide doesn’t say how long a token lasts, so a developer can’t plan for it.",
-    fix: 'State how long a token lasts, next to this sentence.',
+    problem: 'The guide does not state how long a token remains valid.',
+    fix: 'State the token lifetime with this instruction.',
   },
   {
     name: 'Vendor contract checklist',
     status: 'unknown',
-    first: "The review didn’t finish",
-    message: "The review didn’t finish for this guide. The next scan tries again.",
+    finding: 'The review did not finish. The next scan will try again.',
   },
   {
     name: 'Equipment inspection',
     status: 'healthy',
-    first: 'No high or medium findings',
-    message: 'Doc Health found no high or medium problems in this guide.',
+    finding: 'No high or medium severity findings.',
   },
 ];
 ---
@@ -71,16 +60,13 @@ const guides: Guide[] = [
 <figure class="dh">
   <div class="dh-app">
     <div class="dh-list">
-      <p class="dh-summary">
-        <strong class="risk">At risk</strong>
-        <span>5 guides: 1 at risk, 2 need attention, 1 healthy, 1 not scanned</span>
-      </p>
+      <p class="dh-summary">5 guides: 1 at risk, 2 need attention, 1 not scanned, 1 healthy</p>
       {
         guides.map((g, i) => (
           <button type="button" class="dh-row" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`dh-${i}`}>
+            <span class:list={['mark-box', g.status]} />
             <span class="dh-name">{g.name}</span>
-            <span class:list={['dh-status', g.status]}>{WORDS[g.status]}</span>
-            <span class="dh-first">{g.first}</span>
+            <span class="dh-status">{WORDS[g.status]}</span>
           </button>
         ))
       }
@@ -90,15 +76,14 @@ const guides: Guide[] = [
         guides.map((g, i) => (
           <div class="dh-detail" id={`dh-${i}`} hidden={i !== 0}>
             <p class="dh-title">{g.name}</p>
-            <p class:list={['dh-status', g.status]}>{g.severity ?? WORDS[g.status]}</p>
-            {g.message && <p class="dh-quote">{g.message}</p>}
+            <p class="dh-severity">{g.finding}</p>
             {g.quote && (
               <>
-                <p class="dh-quote">{g.before}<mark>{g.quote}</mark>{g.after}</p>
+                <p class="dh-quote">{g.quote}</p>
                 <dl>
-                  <dt>What’s wrong</dt>
-                  <dd>{g.wrong}</dd>
-                  <dt>Suggested fix</dt>
+                  <dt>Problem</dt>
+                  <dd>{g.problem}</dd>
+                  <dt>Suggested correction</dt>
                   <dd>{g.fix}</dd>
                 </dl>
               </>
@@ -109,7 +94,7 @@ const guides: Guide[] = [
     </div>
   </div>
   <figcaption class="dh-caption">
-    An illustration of Doc Health with made-up guides. Choose a guide to see its finding.
+    Illustration with fictional guides. Select a guide to view its finding.
   </figcaption>
 </figure>
 

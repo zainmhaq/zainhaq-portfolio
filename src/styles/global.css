@@ -1,61 +1,64 @@
 /* ---------------------------------------------------------------------------
    Design tokens
-   Pine and granite come from the About photo. Yellow is the highlighter: it
-   marks quoted evidence and the primary action, and nothing else.
-   Besley, a Clarendon, sets headings. Clarendons were made to pick out the
-   important word on a page of text. Atkinson Hyperlegible sets everything else.
+   Black on white, one signal color, one typeface. Heros Web is a subset of
+   TeX Gyre Heros, a free Helvetica, in two weights. The signal color marks
+   headings in the structure strips and the most urgent status.
 --------------------------------------------------------------------------- */
 
+@font-face {
+  font-family: 'Heros Web';
+  src: url('../fonts/heros-web-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Heros Web';
+  src: url('../fonts/heros-web-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Heros Web';
+  src: url('../fonts/heros-web-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  --font-display: 'Besley Variable', 'Rockwell', 'Georgia', serif;
-  --font-sans: 'Atkinson Hyperlegible Next Variable', -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Heros Web', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --paper: #ffffff;
-  --ink: #17211d;
-  --ink-2: #47524d;
-  --ink-3: #626c67;
-  --hairline: #d5dcd8;
-  --wash: #f0f4f1;
-  --link: #14573d;
-  --link-wash: rgb(20 87 61 / 7%);
-  --visited: #5b3a9e;
+  --ink: #111111;
+  --ink-2: #444444; /* 9.7:1 on paper */
+  --ink-3: #666666; /* 5.7:1 on paper */
+  --rule: #111111;
+  --hairline: #d4d4d4;
+  --wash: #f3f3f3;
+  --signal: #ff4d1a; /* graphics only: 3.3:1 on paper */
 
-  --pine: #1d3b31;
-  --on-pine: #ffffff;
-  --on-pine-2: #d3dfd8;
-  --pine-line: #48655a;
-
-  --mark: #ffe45c;
-  --on-mark: #17211d;
-
-  --risk: #a3260f;
-  --attention: #7a5200;
-  --healthy: #14573d;
-
-  --page: 1200px;
-  --gutter: clamp(18px, 4.5vw, 48px);
-  --band: clamp(56px, 8vw, 104px);
+  /* Layout: a margin rail for labels, a body column for content. */
+  --page: 1240px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --rail: 220px;
+  --col-gap: clamp(32px, 5vw, 72px);
+  --measure: 34em;
 
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --paper: #111815;
-  --ink: #e7ece9;
-  --ink-2: #b6c0bb;
-  --ink-3: #949e99;
-  --hairline: #2f3b36;
-  --wash: #1a2420;
-  --link: #8fd0ae;
-  --link-wash: rgb(143 208 174 / 9%);
-  --visited: #c4a8f2;
-
-  --pine: #1a332a;
-
-  --risk: #ff9c86;
-  --attention: #f0c25a;
-  --healthy: #8fd0ae;
+  --paper: #111111;
+  --ink: #ededed;
+  --ink-2: #bdbdbd;
+  --ink-3: #999999;
+  --rule: #ededed;
+  --hairline: #3a3a3a;
+  --wash: #1d1d1d;
+  --signal: #ff5a2b;
 
   color-scheme: dark;
 }
@@ -86,16 +89,10 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
 }
 
 p,
@@ -105,12 +102,12 @@ dd {
 }
 
 ::selection {
-  background: var(--mark);
-  color: var(--on-mark);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 a {
-  color: var(--link);
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -121,20 +118,8 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--link);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-}
-
-.on-pine :focus-visible {
-  outline-color: var(--mark);
-}
-
-mark {
-  background: var(--mark);
-  color: var(--on-mark);
-  padding: 0.05em 0.2em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .visually-hidden {
@@ -148,12 +133,13 @@ mark {
 
 .skip-link {
   position: absolute;
-  top: -80px;
+  top: -60px;
   left: var(--gutter);
   z-index: 10;
   padding: 10px 16px;
-  background: var(--mark);
-  color: var(--on-mark);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
 }
 
 .skip-link:focus {
@@ -161,107 +147,67 @@ mark {
 }
 
 /* ---------------------------------------------------------------------------
-   Bands: full-width stripes of color with a centered column.
---------------------------------------------------------------------------- */
-
-.wrap {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-}
-
-.band {
-  padding-block: var(--band);
-}
-
-.on-pine {
-  background: var(--pine);
-  color: var(--on-pine);
-}
-
-.on-pine a {
-  color: inherit;
-}
-
-.on-wash {
-  background: var(--wash);
-}
-
-.band-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3.4vw, 42px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-}
-
-.band-lede {
-  max-width: 38em;
-  margin-top: 14px;
-  font-size: 18px;
-  color: var(--ink-2);
-}
-
-/* ---------------------------------------------------------------------------
    Site header
 --------------------------------------------------------------------------- */
 
 .nav {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 16px var(--gutter);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  padding-block: 14px;
-}
-
-.nav a {
-  color: var(--on-pine);
-  text-decoration: none;
-}
-
-.nav a:hover {
-  text-decoration: underline;
+  gap: 12px 28px;
 }
 
 .nav-name {
   margin-right: auto;
-  padding: 6px 0;
-  font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 0 24px;
 }
 
 .nav-links a {
   display: inline-block;
-  padding: 8px 0;
+  padding: 4px 0;
   font-size: 16px;
+  color: var(--ink-2);
+  text-decoration: none;
 }
 
-.theme-toggle,
-.copy-button {
+.nav-name:hover,
+.nav-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.theme-toggle {
   font: inherit;
   font-size: 15px;
+  color: var(--ink-2);
   background: none;
-  border: 1px solid var(--pine-line);
-  border-radius: 4px;
-  padding: 4px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 3px 10px;
   cursor: pointer;
-  color: inherit;
 }
 
-.theme-toggle:hover,
-.copy-button:hover {
-  border-color: currentcolor;
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
 }
 
 .theme-state::before {
   content: 'off';
+  color: var(--ink-3);
 }
 
 :root[data-theme='dark'] .theme-state::before {
@@ -269,362 +215,208 @@ mark {
 }
 
 /* ---------------------------------------------------------------------------
-   Hero
+   Page grid: a label rail and a body column, separated by block lines.
 --------------------------------------------------------------------------- */
 
-.hero {
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.block-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 32px clamp(32px, 6vw, 88px);
-  align-items: end;
-  padding-top: clamp(28px, 5vw, 60px);
-  padding-bottom: clamp(44px, 6vw, 76px);
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--col-gap);
 }
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 5.1vw, 62px);
-  font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.022em;
+.block {
+  border-top: 3px solid var(--rule);
+  padding: 18px 0 clamp(56px, 7vw, 92px);
 }
 
-.hero-text {
-  max-width: 35em;
-  margin-top: 24px;
-  font-size: clamp(18px, 1.5vw, 20px);
-  line-height: 1.55;
-  color: var(--on-pine-2);
+.block-label {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  margin-top: 30px;
+.block-body > p,
+.block-lede {
+  max-width: var(--measure);
+  margin-bottom: 1em;
 }
 
-.hero-actions a {
-  display: inline-block;
-  padding: 10px 0;
-  font-weight: 600;
-}
-
-.hero-actions .button {
-  padding: 10px 20px;
-  background: var(--mark);
-  color: var(--on-mark);
-  text-decoration: none;
-  border-radius: 4px;
-}
-
-.hero-actions .button:hover {
-  text-decoration: underline;
-}
-
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: auto;
+.block-lede {
+  color: var(--ink-2);
+  margin-bottom: 28px;
 }
 
 /* ---------------------------------------------------------------------------
-   Selected work
+   Title block
 --------------------------------------------------------------------------- */
 
-.feature-head {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 20px clamp(32px, 6vw, 88px);
-  align-items: end;
-  margin-bottom: 36px;
+.intro {
+  padding-block: clamp(36px, 5vw, 64px) clamp(36px, 4vw, 56px);
 }
 
-.feature-copy p {
+.intro-title {
+  font-size: clamp(68px, 15.2vw, 212px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  /* Optical alignment: pull the Z flush with the text below. */
+  margin-left: -0.035em;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+/* Baseline alignment keeps the byline's first line level with the intro's,
+   whatever size the fluid intro text renders at. */
+.intro .block-grid {
+  align-items: baseline;
+}
+
+.intro-byline {
+  font-size: 17px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
-.more {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 0;
+.intro-role {
   font-weight: 700;
+  color: var(--ink);
 }
 
-.work-pair {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 20px clamp(32px, 6vw, 88px);
-  margin-top: var(--band);
+.intro-text {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+  max-width: 34em;
 }
 
-.work-pair h3 {
-  font-family: var(--font-display);
-  font-size: clamp(23px, 2.4vw, 30px);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+/* ---------------------------------------------------------------------------
+   Writing samples: a content inventory, set as a table.
+--------------------------------------------------------------------------- */
+
+.samples {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
 }
 
-.work-pair .meta {
-  margin-top: 8px;
-  color: var(--ink-3);
+.samples thead th {
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink-2);
+  padding: 0 16px 10px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.plain-list {
-  padding-left: 1.2em;
+.samples tbody th,
+.samples tbody td {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  padding: 20px 20px 22px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.plain-list li + li {
-  margin-top: 8px;
+.samples .sample-length {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0;
 }
 
-.sample-list {
-  list-style: none;
+.sample-doc {
+  width: 50%;
 }
 
-.sample-list li {
-  padding: 18px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.sample-list li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.sample-list a {
+.sample-title {
+  display: inline-block;
+  text-wrap: balance;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.sample-list a:visited {
-  color: var(--visited);
-}
-
-.sample-list p {
-  margin-top: 4px;
+.sample-summary {
+  margin-top: 6px;
   color: var(--ink-2);
 }
 
-.sample-list .meta {
-  font-size: 15.5px;
+.sample-formats {
+  margin-top: 8px;
+  font-size: 14.5px;
   color: var(--ink-3);
 }
 
+.sample-type,
+.sample-audience {
+  color: var(--ink-2);
+}
+
+.sample-meta-inline {
+  display: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ---------------------------------------------------------------------------
-   Doc Health illustration
+   Featured project
 --------------------------------------------------------------------------- */
 
-.dh {
-  background: var(--pine);
-  padding: clamp(14px, 3.4vw, 44px);
-}
-
-.dh-app {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.dh-list {
-  border-right: 1px solid var(--hairline);
-}
-
-.dh-summary {
-  padding: 22px 24px 18px;
-}
-
-.dh-summary strong {
-  display: block;
-  font-size: 25px;
+.project-title {
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
 }
 
-.dh-summary span {
-  font-size: 15.5px;
-  color: var(--ink-2);
+.project-copy {
+  max-width: var(--measure);
+  margin-bottom: 1em;
 }
 
-.dh-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 16px;
-  width: 100%;
-  padding: 14px 24px;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--hairline);
-  cursor: pointer;
-}
-
-.dh-row:hover {
-  background: var(--wash);
-}
-
-.dh-row:focus-visible {
-  outline-offset: -3px;
-  outline-color: var(--link);
-}
-
-.dh-row[aria-pressed='true'] {
-  background: var(--wash);
-  box-shadow: inset 5px 0 0 var(--mark);
-}
-
-.dh-name {
-  font-weight: 700;
-}
-
-.dh-first {
-  grid-column: 1 / -1;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-
-.dh-status {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.risk {
-  color: var(--risk);
-}
-
-.attention {
-  color: var(--attention);
-}
-
-.healthy {
-  color: var(--healthy);
-}
-
-.unknown {
-  color: var(--ink-3);
-}
-
-.dh-detail {
-  padding: 24px clamp(20px, 3vw, 36px) 30px;
-}
-
-.dh-title {
-  font-weight: 700;
-  font-size: 21px;
-  line-height: 1.25;
-}
-
-.dh-detail > .dh-status {
-  margin-top: 4px;
-}
-
-.dh-quote {
-  margin-top: 20px;
-  font-family: var(--font-display);
-  font-size: clamp(19px, 1.9vw, 24px);
-  line-height: 1.55;
-}
-
-.dh-detail dl {
-  margin-top: 20px;
-}
-
-.dh-detail dt {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.dh-detail dd {
-  margin-bottom: 14px;
-  color: var(--ink-2);
-}
-
-.dh-caption {
-  margin-top: 14px;
-  font-size: 15px;
-  color: var(--on-pine-2);
-}
-
-/* ---------------------------------------------------------------------------
-   Fields
---------------------------------------------------------------------------- */
-
-.field-list {
-  list-style: none;
-  margin-top: 36px;
-}
-
-.field-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 6px clamp(32px, 6vw, 88px);
-  align-items: baseline;
-  padding: 20px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.field-list a {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 1.9vw, 24px);
+.project-link {
   font-weight: 600;
-  line-height: 1.25;
 }
 
-.field-list p {
-  color: var(--ink-2);
-}
-
-.evidence {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px clamp(32px, 6vw, 88px);
-  margin-top: 36px;
-}
-
-.evidence h3 {
-  font-size: 20px;
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
-
-.evidence p {
-  color: var(--ink-2);
-}
-
-.background {
-  max-width: 40em;
-  margin-top: 48px;
-  padding-top: 20px;
-  border-top: 1px solid var(--hairline);
+/* Standalone links get a little padding so they're at least 24 px tall. */
+.project-link a,
+.facts-more a,
+.doc-position a,
+.link-list a {
+  display: inline-block;
+  padding: 2px 0;
 }
 
 /* ---------------------------------------------------------------------------
-   How I work, about, contact
+   About
 --------------------------------------------------------------------------- */
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 28px clamp(32px, 6vw, 88px);
-}
-
-.split-body p + p {
-  margin-top: 1em;
-}
-
-.facts div {
-  padding: 12px 0;
-  border-top: 1px solid var(--hairline);
+/* Head-and-shoulders portrait, 4:5, cropped with the eyes on the upper third. */
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 206px;
+  height: auto;
+  margin-top: 20px;
+  filter: grayscale(1) contrast(1.05);
 }
 
 .facts {
-  margin-top: 28px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.facts div + div {
+  margin-top: 14px;
 }
 
 .facts dt {
@@ -635,51 +427,60 @@ mark {
   color: var(--ink-2);
 }
 
+.facts-more {
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------------------------
+   Contact
+--------------------------------------------------------------------------- */
+
 .contact {
-  background: var(--mark);
-  color: var(--on-mark);
-  padding-block: clamp(44px, 6vw, 76px);
+  max-width: var(--measure);
 }
 
-:root[data-theme='dark'] .contact {
-  background: var(--pine);
-  color: var(--on-pine);
+.contact div:first-child {
+  padding-top: 0;
 }
 
-.contact a {
-  color: inherit;
+.contact div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.contact :focus-visible {
-  outline-color: currentcolor;
+.contact dt {
+  font-weight: 700;
+  font-size: 16px;
 }
 
-.contact-email {
+.contact dd {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  font-size: clamp(20px, 2.3vw, 28px);
-  font-weight: 700;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: clamp(18px, 1.8vw, 21px);
   overflow-wrap: anywhere;
 }
 
-.contact-links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  margin-top: 14px;
+.copy-button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-2);
+  background: none;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 1px 10px;
+  cursor: pointer;
 }
 
-.contact-links a {
-  display: inline-block;
-  padding: 6px 0;
-}
-
-.contact .copy-button {
-  border-color: currentcolor;
-  font-weight: 400;
+.copy-button:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
 }
 
 /* ---------------------------------------------------------------------------
@@ -687,53 +488,71 @@ mark {
 --------------------------------------------------------------------------- */
 
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 32px;
-  padding-block: 26px 40px;
-  font-size: 15px;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.footer-inner {
+  border-top: 3px solid var(--rule);
+  padding: 18px 0 56px;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: 12px var(--col-gap);
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--ink-3);
 }
 
+.footer-colophon {
+  max-width: 44em;
+}
+
 /* ---------------------------------------------------------------------------
-   Inside pages: samples, case study, fields, 404
+   Writing sample pages
 --------------------------------------------------------------------------- */
 
 .doc-header {
-  padding-block: clamp(28px, 4vw, 52px) clamp(40px, 5vw, 64px);
+  padding: clamp(40px, 8vh, 88px) 0 clamp(40px, 6vh, 64px);
 }
 
 .doc-position {
-  color: var(--on-pine-2);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding-top: 8px;
+}
+
+.doc-position p + p {
+  margin-top: 4px;
 }
 
 .doc-title {
-  max-width: 21ch;
-  margin-top: 14px;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4.6vw, 54px);
-  font-weight: 600;
-  line-height: 1.09;
-  letter-spacing: -0.02em;
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+  text-wrap: balance;
+  margin-bottom: 20px;
 }
 
 .doc-lede {
-  max-width: 36em;
-  margin-top: 18px;
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.55;
-  color: var(--on-pine-2);
+  color: var(--ink-2);
+  max-width: 36em;
+  margin-bottom: 32px;
 }
 
 .doc-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 16px 32px;
-  margin-top: 32px;
-  padding-top: 18px;
-  border-top: 1px solid var(--pine-line);
-  font-size: 16px;
+  max-width: 48em;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  font-size: 15.5px;
   line-height: 1.45;
 }
 
@@ -742,56 +561,45 @@ mark {
 }
 
 .doc-facts dd {
-  color: var(--on-pine-2);
-}
-
-
-.role-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 28px;
-}
-
-.notes {
-  padding-block: 32px 36px;
-}
-
-.notes h2,
-.toc h2 {
-  font-size: 18px;
-  line-height: 1.35;
-}
-
-.notes p,
-.notes li {
   color: var(--ink-2);
 }
 
-.notes-disclosure {
-  margin-top: 14px;
+.reviewer-notes .block-body p,
+.reviewer-notes li {
+  color: var(--ink-2);
 }
 
-.doc-figure {
-  margin-top: clamp(44px, 6vw, 72px);
+.reviewer-notes h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 20px 0 8px;
 }
 
-.doc-grid {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 32px clamp(32px, 6vw, 88px);
-  padding-block: clamp(44px, 6vw, 72px);
+.reviewer-notes ul {
+  max-width: var(--measure);
+  padding-left: 1.2em;
+}
+
+.reviewer-notes li + li {
+  margin-top: 6px;
+}
+
+.reviewer-notes li::marker {
+  color: var(--ink-3);
 }
 
 .toc ul {
   list-style: none;
-  margin-top: 10px;
+  margin-top: 12px;
+  border-left: 1px solid var(--hairline);
 }
 
 .toc a {
   display: block;
-  padding: 6px 0;
-  font-size: 16px;
+  margin-left: -1px;
+  padding: 5px 0 5px 12px;
+  border-left: 2px solid transparent;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--ink-2);
   text-decoration: none;
@@ -799,7 +607,7 @@ mark {
 
 .toc a:hover {
   color: var(--ink);
-  text-decoration: underline;
+  border-left-color: var(--ink);
 }
 
 @media (min-width: 861px) {
@@ -811,19 +619,29 @@ mark {
   }
 }
 
-.pager {
-  border-top: 1px solid var(--hairline);
+.link-list {
+  list-style: none;
+  font-size: 18px;
+}
+
+.link-list li + li {
+  margin-top: 10px;
 }
 
 .pager-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(32px, 6vw, 88px);
-  padding-block: 32px 48px;
+  gap: 24px var(--col-gap);
+}
+
+.pager-links p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .pager-dir {
-  display: block;
+  font-size: 14.5px;
   color: var(--ink-3);
 }
 
@@ -831,16 +649,6 @@ mark {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
-}
-
-.link-list {
-  list-style: none;
-  font-size: 18px;
-}
-
-.link-list a {
-  display: inline-block;
-  padding: 6px 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -858,7 +666,7 @@ mark {
 .prose ul,
 .prose ol,
 .prose blockquote {
-  max-width: 38em;
+  max-width: var(--measure);
 }
 
 .prose > :first-child {
@@ -873,17 +681,19 @@ mark {
   font-weight: 700;
 }
 
-.prose a:visited {
-  color: var(--visited);
+.prose h2 {
+  font-size: clamp(23px, 2.2vw, 27px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  margin: 48px 0 14px;
 }
 
-.prose h2 {
-  font-family: var(--font-display);
-  font-size: clamp(23px, 2.3vw, 29px);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  margin: 52px 0 14px;
+.prose > h2:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .prose h3 {
@@ -941,7 +751,8 @@ mark {
 
 /* Blockquotes carry the samples' Important and Note admonitions. */
 .prose blockquote {
-    background: var(--link-wash);
+  border-left: 3px solid var(--signal);
+  background: var(--wash);
   padding: 12px 16px;
   margin: 0 0 1em;
 }
@@ -959,7 +770,7 @@ mark {
   font-family: var(--font-mono);
   font-size: 0.88em;
   background: var(--wash);
-  border-radius: 3px;
+  border-radius: 0;
   padding: 0.1em 0.3em;
   overflow-wrap: break-word;
 }
@@ -971,7 +782,7 @@ mark {
   font-size: 14px;
   line-height: 1.6;
   border: 1px solid var(--hairline);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 16px 18px;
   margin: 0 0 1.2em;
   overflow-x: auto;
@@ -1058,52 +869,435 @@ mark {
 }
 
 /* ---------------------------------------------------------------------------
+   Structure strips: documents drawn from their own headings, text, lists,
+   tables, and code (src/structure.ts).
+--------------------------------------------------------------------------- */
+
+.strip,
+.strip-doc {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: var(--strip, 28px);
+}
+
+.strip {
+  overflow: hidden;
+}
+
+.strip-doc {
+  flex: none;
+}
+
+.strip i {
+  flex: none;
+  display: block;
+  /* Keep the pattern when printing. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.strip .heading {
+  width: 5px;
+  background: var(--signal);
+}
+
+.strip .text {
+  background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 4px);
+}
+
+.strip .list {
+  background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 8px);
+}
+
+.strip .table {
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 8px);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.strip .code {
+  background: var(--ink);
+}
+
+/* The home page strip runs off both edges of the window. */
+.strip-band {
+  --strip: clamp(72px, 10vw, 136px);
+}
+
+.strip-band .strip-doc + .strip-doc {
+  margin-left: 14px;
+}
+
+.strip-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 40px;
+  padding: 14px 0 clamp(44px, 6vw, 80px);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.key {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.key .strip {
+  --strip: 16px;
+}
+
+.key .strip i:not(.heading) {
+  width: 18px;
+}
+
+.doc-strip .strip-doc {
+  flex: 1;
+  min-width: 0;
+  gap: clamp(1px, 0.15vw, 2px);
+}
+
+/* One document fills the width, so its blocks share the space by length. */
+.doc-strip i:not(.heading) {
+  flex: var(--words) 1 0;
+  min-width: 1px;
+}
+
+.doc-strip .heading {
+  width: clamp(2px, 0.35vw, 5px);
+}
+
+.doc-strip {
+  --strip: clamp(32px, 4vw, 52px);
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+/* ---------------------------------------------------------------------------
+   Areas of work
+--------------------------------------------------------------------------- */
+
+.areas {
+  list-style: none;
+}
+
+.areas li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 32px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.areas li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.areas a {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.areas p {
+  color: var(--ink-2);
+}
+
+.role-list {
+  list-style: none;
+}
+
+.entry + .entry {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.plain-list {
+  max-width: var(--measure);
+  padding-left: 1.1em;
+}
+
+.plain-list li + li {
+  margin-top: 6px;
+}
+
+.job + .job {
+  margin-top: 28px;
+}
+
+.job h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.job p {
+  max-width: var(--measure);
+}
+
+.job .dates {
+  margin-bottom: 8px;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------
+   Doc Health illustration
+--------------------------------------------------------------------------- */
+
+.dh {
+  margin: 28px 0;
+}
+
+.dh:first-child {
+  margin-top: 6px;
+}
+
+.dh-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 3px solid var(--rule);
+}
+
+.dh-list {
+  border-right: 1px solid var(--rule);
+}
+
+.dh-summary {
+  padding: 14px 18px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.dh-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 1px 10px;
+  align-items: center;
+  width: 100%;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  cursor: pointer;
+}
+
+.dh-row:hover {
+  background: var(--wash);
+}
+
+.dh-row:focus-visible {
+  outline-offset: -4px;
+}
+
+.dh-row[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dh-row[aria-pressed='true']:focus-visible {
+  outline-color: var(--paper);
+}
+
+.dh-name {
+  font-weight: 700;
+}
+
+.dh-status {
+  font-size: 14.5px;
+}
+
+/* Status marks: filled, half-filled, outlined, and crossed. The word is
+   always beside the mark. */
+.mark-box {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentcolor;
+}
+
+.mark-box.risk {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.mark-box.attention {
+  background: linear-gradient(0deg, currentcolor 50%, transparent 50%);
+}
+
+.mark-box.unknown {
+  background: linear-gradient(135deg, transparent 44%, currentcolor 44% 56%, transparent 56%);
+}
+
+.dh-detail {
+  padding: 16px 20px 20px;
+}
+
+.dh-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dh-severity {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.dh-quote {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 5px solid var(--signal);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.dh-detail dl {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.dh-detail dt {
+  font-weight: 700;
+}
+
+.dh-detail dd {
+  color: var(--ink-2);
+}
+
+.dh-detail dd + dt {
+  margin-top: 10px;
+}
+
+.dh-caption {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------
    Responsive
 --------------------------------------------------------------------------- */
 
 @media (max-width: 860px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) 170px;
+  .areas li,
+  .block-grid,
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature-head,
-  .work-pair,
-  .field-list li,
-  .split,
-  .doc-grid,
+  .block-rail {
+    margin-bottom: 28px;
+  }
+
+  .about-photo {
+    max-width: 160px;
+  }
+
+  .block-label,
+  .intro-byline,
+  .doc-position {
+    margin-bottom: 16px;
+  }
+
+  .doc-position {
+    padding-top: 0;
+  }
+
+  .doc-rail {
+    margin-bottom: 24px;
+  }
+}
+
+/* Below this width the sample table reads as a list. */
+@media (max-width: 720px) {
+  .samples,
+  .samples tbody,
+  .samples tr,
+  .samples tbody th {
+    display: block;
+  }
+
+  .samples thead,
+  .samples .sample-type,
+  .samples .sample-audience,
+  .samples .sample-length {
+    display: none;
+  }
+
+  .samples tbody th {
+    width: auto;
+    padding: 18px 0 20px;
+  }
+
+  .samples tbody tr:first-child th {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .sample-meta-inline {
+    display: block;
+    margin-top: 8px;
+    font-size: 14.5px;
+    color: var(--ink-3);
+  }
+
+  .sample-formats {
+    margin-top: 4px;
+  }
+
+  .pager-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .dh-app {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .dh-list {
     border-right: 0;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--rule);
   }
 }
 
-@media (max-width: 620px) {
-  .hero,
-  .evidence,
-  .pager-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* A wide crop, so the photo fills the column on phones. */
-  .hero-photo {
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: 50% 30%;
+@media (max-width: 560px) {
+  .nav {
+    flex-wrap: wrap;
   }
 
   .nav-links {
     order: 3;
     width: 100%;
-    gap: 22px;
+    justify-content: space-between;
+    gap: 0 8px;
   }
 
-  .dh-row,
-  .dh-summary {
-    padding-inline: 18px;
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  /* Comfortable thumb-sized targets on phones. */
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .contact div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
 }
 
@@ -1114,7 +1308,7 @@ mark {
 @media print {
   .site-header,
   .skip-link,
-  .toc,
+  .doc-rail,
   .pager,
   .footer {
     display: none;
@@ -1126,15 +1320,13 @@ mark {
     background: #fff;
   }
 
-  .on-pine,
-  .on-pine * {
-    color: #000;
-    background: #fff;
+  .block-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .doc-grid {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 16px;
+  .block {
+    border-top-color: #000;
+    padding-bottom: 24px;
   }
 
   .prose a[href^='http']::after {

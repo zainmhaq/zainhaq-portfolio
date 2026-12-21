@@ -1,10 +1,10 @@
-"""Build the site's link-preview image from the site's own fonts.
+"""Build the site's link-preview image.
 
 LinkedIn, Slack, and most chat apps show this image when someone shares a
 link to the site (the og:image tag in src/layouts/Layout.astro). It's a
-1200 x 630 px title card set like the home page: name, what Zain does, and the
-address, on the pine header color. Text stays well inside the edges because LinkedIn crops previews
-slightly to 1.91:1.
+1200 x 630 px card set like the home page: name, subject, and a strip drawn
+from the writing samples. Text stays well inside the edges because LinkedIn
+crops previews slightly to 1.91:1.
 
 Output: public/og-image.png
 
@@ -12,44 +12,40 @@ Setup and usage, from the repository root (same environment as the favicon):
   python3 -m venv .venv-scripts
   .venv-scripts/bin/pip install -r scripts/requirements.txt
   .venv-scripts/bin/python scripts/og-image/build.py
-
-Besley and Atkinson Hyperlegible Next are licensed under the SIL Open Font
-License 1.1, which permits artwork made from their glyphs.
 """
 
 import io
+import re
 from pathlib import Path
 
 import skia
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
-FONTS = ROOT / "node_modules/@fontsource-variable"
-BESLEY = FONTS / "besley/files/besley-latin-wght-normal.woff2"
-ATKINSON = FONTS / "atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2"
+FONTS = ROOT / "src/fonts"
+SAMPLES = ROOT / "src/content/samples"
 OUT = ROOT / "public/og-image.png"
 
 WIDTH, HEIGHT = 1200, 630
-MARGIN = 96
+MARGIN = 72
 
 # Site tokens (src/styles/global.css, light theme).
-PINE = "#1d3b31"
-ON_PINE = "#ffffff"
-ON_PINE_2 = "#d3dfd8"
-MARK = "#ffe45c"
+PAPER = "#ffffff"
+INK = "#111111"
+INK_2 = "#444444"
+SIGNAL = "#ff4d1a"
 
-# Text, font, weight, size, colour, baseline.
+# Text, style, size, colour, baseline, letter-spacing in em (as on the home page).
 LINES = [
-    ("Zain Haq", BESLEY, 600, 128, ON_PINE, 250),
-    ("Writing, content strategy,", ATKINSON, 400, 50, ON_PINE_2, 346),
-    ("and AI review tools", ATKINSON, 400, 50, ON_PINE_2, 410),
-    ("zainmhaq.com", ATKINSON, 700, 36, MARK, 534),
+    ("Zain Haq", "bold", 216, INK, 236, -0.055),
+    ("Documentation, content strategy,", "bold", 42, INK, 338, -0.01),
+    ("and knowledge systems", "bold", 42, INK, 388, -0.01),
 ]
+STRIP = (452, 630)  # top and bottom; runs off three edges
 
 
-def typeface(path, weight):
-    font = instantiateVariableFont(TTFont(path), {"wght": weight})
+def typeface(style):
+    font = TTFont(FONTS / f"heros-web-{style}.woff2")
     font.flavor = None
     buf = io.BytesIO()
     font.save(buf)
@@ -61,21 +57,67 @@ def color(value):
     return skia.Color(*(int(value[i : i + 2], 16) for i in (0, 2, 4)))
 
 
+def blocks(body):
+    """The same reading of a Markdown body as src/structure.ts."""
+    out, fenced = [], False
+    for line in body.split("\n"):
+        text = line.strip()
+        if text.startswith("```"):
+            fenced = not fenced
+            continue
+        if not text:
+            continue
+        kind = ("code" if fenced else "heading" if re.match(r"#{1,6}\s", text)
+                else "table" if text.startswith("|")
+                else "list" if re.match(r"([-*]|\d+\.)\s", text) else "text")
+        words = sum(1 for w in text.split() if re.search(r"\w", w))
+        if out and out[-1][0] == kind != "heading":
+            out[-1][1] += words
+        else:
+            out.append([kind, words])
+    return out
+
+
+def draw_strip(canvas):
+    top, bottom = STRIP
+    ink, signal = (skia.Paint(Color=color(c)) for c in (INK, SIGNAL))
+
+    def rect(x, y, w, h, paint=ink):
+        canvas.drawRect(skia.Rect.MakeXYWH(x, y, w, h), paint)
+
+    body = (SAMPLES / "authenticate-to-the-cove-api.md").read_text().split("---", 2)[2]
+    x = 0
+    for kind, words in blocks(body):
+        w = 7 if kind == "heading" else max(4, round(words * 0.7))
+        if kind == "heading":
+            rect(x, top, w, bottom - top, signal)
+        elif kind == "code":
+            rect(x, top, w, bottom - top)
+        elif kind == "table":
+            for gx in range(0, w, 11):
+                rect(x + gx, top, 1.5, bottom - top)
+            for y in range(top, bottom, 11):
+                rect(x, y, w, 1.5)
+        else:
+            step = 6 if kind == "text" else 12
+            for y in range(top, bottom, step):
+                rect(x, y, w, step / 2)
+        x += w + 3
+
+
 def build():
     surface = skia.Surface(WIDTH, HEIGHT)
     canvas = surface.getCanvas()
-    canvas.clear(color(PINE))
-
-    for text, path, weight, size, ink, baseline in LINES:
-        font = skia.Font(typeface(path, weight), size)
+    canvas.clear(color(PAPER))
+    for text, style, size, ink, baseline, spacing in LINES:
+        font = skia.Font(typeface(style), size)
         font.setSubpixel(True)
         font.setEdging(skia.Font.Edging.kSubpixelAntiAlias)
-        # Shaped text applies the font's kerning. The blob's origin is the top
-        # of the line, so offset by the ascent to land on the baseline.
-        blob = skia.TextBlob.MakeFromShapedText(text, font)
-        ascent = -font.getMetrics().fAscent
-        canvas.drawTextBlob(blob, MARGIN, baseline - ascent, skia.Paint(Color=color(ink), AntiAlias=True))
-
+        x = MARGIN - (0.035 * size if size > 100 else 0)
+        for char in text:
+            canvas.drawString(char, x, baseline, font, skia.Paint(Color=color(ink), AntiAlias=True))
+            x += font.measureText(char) + spacing * size
+    draw_strip(canvas)
     OUT.write_bytes(bytes(surface.makeImageSnapshot().encodeToData(skia.kPNG, 100)))
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
 

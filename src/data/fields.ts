@@ -1,10 +1,8 @@
-// The kinds of work this portfolio speaks to. Each entry becomes a page at
-// /fields/<slug>/ that can be sent with an application, plus a row on the home
-// page and an entry in llms.txt.
+// Areas of work. Each entry becomes a page at /fields/<slug>/, a row on the
+// home page, and an entry in llms.txt.
 //
 // Every `evidence` item must be true of work Zain has done: the resume, a
-// writing sample, or Doc Health. `background` states plainly where that
-// experience comes from, so no page implies a job Zain hasn't held.
+// writing sample, or Doc Health. State facts; don't argue the case.
 
 export interface Evidence {
   heading: string;
@@ -19,12 +17,13 @@ export interface Field {
   summary: string;
   /** Role names a recruiter might search for. */
   roles: string[];
-  intro: string;
   evidence: Evidence[];
-  background: string;
 }
 
-const DOC_HEALTH = '/work/doc-health/';
+/** Shown on every area page, so that readers know where the experience was gained. */
+export const INDUSTRIES = 'Enterprise software, machine learning, online retail, and supply chain';
+
+const CASE_STUDY = { href: '/work/doc-health/', label: 'Doc Health case study' };
 const AUTH = '/work/authenticate-to-the-cove-api/';
 const OMS = '/work/cove-commerce-accelerator-for-meridian-oms/';
 const SRI = '/work/update-sri-hash-values-cove-cartridge/';
@@ -34,169 +33,144 @@ export const FIELDS: Field[] = [
   {
     slug: 'knowledge-and-content-strategy',
     title: 'Knowledge management and content strategy',
-    summary: 'Organizing what a team knows, deciding what to fix first, and keeping it accurate.',
+    summary: 'Content review, information architecture, publishing platforms, and maintenance.',
     roles: [
       'Knowledge management',
       'Content strategy',
       'Information architecture',
       'Content governance',
     ],
-    intro:
-      'I work on whole libraries as well as single pages: how content is organized, who keeps it current, and how a team identifies problems.',
     evidence: [
       {
-        heading: 'Library-wide review',
-        text: 'Doc Health reviews every guide in a library and lists them with the most urgent first, so a team can decide what to fix. It can also check a guide against the documents it must match.',
-        link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
+        heading: 'Library-wide content review',
+        text: 'I designed and built Doc Health, which reviews each guide in a documentation library, ranks the results by urgency, and checks guides against their source documents.',
+        link: CASE_STUDY,
       },
       {
-        heading: 'A platform migration',
-        text: "At H2O.ai, I led the move of the company’s documentation platform to Docusaurus and connected publishing to the team’s build pipelines.",
+        heading: 'Platform migration',
+        text: 'I led the migration of H2O.ai’s documentation platform to Docusaurus and integrated publishing with the build pipeline.',
       },
       {
-        heading: 'Priorities based on feedback',
-        text: 'I analyzed user feedback at H2O.ai to find documentation gaps and set the order for updates. At Amazon, I collect developer feedback that informs documentation strategy.',
+        heading: 'Prioritization',
+        text: 'I analyzed user feedback at H2O.ai to identify documentation gaps and prioritize updates. At Amazon, I collect and distribute developer feedback that informs documentation strategy.',
       },
       {
-        heading: 'Content that AI tools can read',
-        text: 'Every writing sample on this site has a plain Markdown copy, and the site publishes a map of its content for AI agents.',
-        link: { href: '/llms.txt', label: 'See the content map' },
+        heading: 'Machine-readable content',
+        text: 'The documents on this site are published in HTML and Markdown, with an index for AI agents and retrieval systems.',
+        link: { href: '/llms.txt', label: 'Content index (llms.txt)' },
       },
     ],
-    background:
-      'My experience is in software and commerce, where I have managed documentation platforms and content for developers and end users.',
   },
   {
     slug: 'ux-writing-and-product-education',
     title: 'UX writing and product education',
-    summary: 'Helping people understand a product, in the interface and in the guides around it.',
+    summary: 'Interface text, task-based guides, and instructional content.',
     roles: ['UX writing', 'Product education', 'Instructional design', 'Content development'],
-    intro:
-      "I write text that helps people complete a task, from status messages and setup screens to full guides.",
     evidence: [
       {
-        heading: 'Interface text for my own product',
-        text: "Doc Health explains each status and error in plain language. When a review doesn’t finish, the page says so and describes what happens next.",
-        link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
+        heading: 'Interface text',
+        text: 'I wrote the interface text for Doc Health, including status labels and a specific message for each reason that a review can fail.',
+        link: CASE_STUDY,
       },
       {
-        heading: 'UX text review',
-        text: 'At H2O.ai, I tested in-product text by using the application, then identified changes that would make it clearer.',
+        heading: 'UX text evaluation',
+        text: 'I tested in-product text at H2O.ai for clarity and usability, and identified improvements through hands-on use of the application.',
       },
       {
-        heading: 'Step-by-step instruction',
-        text: 'This guide introduces each concept before the reader needs it, then gives the steps and shows the expected result.',
-        link: { href: AUTH, label: 'Read the authentication guide' },
+        heading: 'Task-based instruction',
+        text: 'I wrote an authentication guide that introduces each concept before the step that requires it, with sample requests, responses, and errors.',
+        link: { href: AUTH, label: 'Authenticate to the Cove API' },
       },
       {
         heading: 'Mentoring',
-        text: 'I mentored junior technical writers at H2O.ai on writing style, tools, and workflows.',
+        text: 'I mentored junior writers at H2O.ai on writing style, tools, and workflows.',
       },
     ],
-    background:
-      'My teaching experience comes from documentation and mentoring. My interface work comes from reviewing product text and from building Doc Health.',
   },
   {
     slug: 'product-and-project-management',
     title: 'Product and project management',
-    summary: 'Planning a product, coordinating the work, and seeing it through to completion.',
+    summary: 'Product scope, delivery, and coordination across teams.',
     roles: ['Product management', 'Project management'],
-    intro:
-      'I have taken a tool from a first idea to a working product, and I have coordinated documentation work across writers, engineers, and product managers.',
     evidence: [
       {
-        heading: 'Product decisions',
-        text: 'The Doc Health case study covers who the product is for, what it does, and the features I left out, with the reasons.',
-        link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
+        heading: 'Product definition',
+        text: 'I defined the users, scope, and design principles for Doc Health, and developed it from a single-document extension into an application for a full library.',
+        link: CASE_STUDY,
       },
       {
-        heading: 'Leading a migration',
-        text: "I led H2O.ai’s documentation platform migration to Docusaurus.",
+        heading: 'Migration leadership',
+        text: 'I led the migration of H2O.ai’s documentation platform to Docusaurus.',
       },
       {
         heading: 'Team coordination',
-        text: 'I led weekly stand-ups with the H2O.ai documentation team to set priorities, address roadblocks, and stay aligned with product timelines.',
+        text: 'I led weekly stand-up meetings with the H2O.ai documentation team to set priorities, resolve roadblocks, and align with product timelines.',
       },
       {
-        heading: 'Launch work across teams',
-        text: 'At Amazon, I partner with product managers, engineers, and solutions architects. I create documentation that supports the launch of Amazon Supply Chain Services.',
+        heading: 'Launch support',
+        text: 'I work with product managers, engineers, and solutions architects at Amazon on documentation for the launch of Amazon Supply Chain Services.',
       },
     ],
-    background:
-      'I have done this work in technical writing roles, not in a dedicated product or project management position.',
   },
   {
     slug: 'procedures-and-regulated-documentation',
-    title: 'Procedures and regulated documentation',
-    summary: 'Writing steps people must follow exactly, with a record of what changed and why.',
+    title: 'Procedures and controlled documents',
+    summary: 'Standard procedures, version control, review and approval, and traceable records.',
     roles: [
       'Standard operating procedures (SOPs)',
       'Document control',
       'Medical device and pharmaceutical writing',
-      'Defense industry documentation',
-      'Paralegal and legal assistant work',
+      'Defense documentation',
+      'Legal support',
     ],
-    intro:
-      'Regulated documents depend on complete steps and current versions. My approach suits that work: test the procedure, cite the source, control the version, and record the review.',
     evidence: [
       {
-        heading: 'Procedures with exact steps',
-        text: 'This security procedure explains why the task matters, then gives numbered steps, exact file locations, and a manual method for when the automatic one is not available.',
-        link: { href: SRI, label: 'Read the security procedure' },
+        heading: 'Security procedure',
+        text: 'I wrote a procedure for updating script integrity values, with numbered steps, exact file locations, and a manual alternative.',
+        link: { href: SRI, label: 'Update subresource integrity hash values' },
       },
       {
         heading: 'Review and approval',
-        text: 'At Amazon, I review and approve technical content for accuracy, clarity, and alignment with company standards.',
+        text: 'I review and approve technical content at Amazon for accuracy, clarity, and alignment with company standards.',
       },
       {
-        heading: 'Records that can be traced',
-        text: 'Doc Health keeps an unchanged record of each review: what was found, the exact version of the text, and when it was checked.',
-        link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
+        heading: 'Traceable records',
+        text: 'I designed Doc Health to keep a permanent record of each review, including the findings, the exact text version, and the date.',
+        link: CASE_STUDY,
       },
       {
-        heading: 'Documents for outside validation',
-        text: "I built a pipeline that converted H2O.ai’s documentation to PDF for Dell AI Factory platform validation.",
+        heading: 'Partner validation',
+        text: 'I built a pipeline that converted documentation to PDF for the Dell AI Factory validation of H2O AI Cloud.',
       },
     ],
-    background:
-      'My experience is in software and commerce, not in a regulated industry. It includes exact procedures, version control, and formal review.',
   },
   {
     slug: 'proposals-policy-and-communications',
     title: 'Proposals, policy, and communications',
-    summary: 'Explaining complex subjects to decision-makers, funders, and customers.',
+    summary: 'Solution overviews, standards, and external communication for decision-makers.',
     roles: [
       'Proposal writing and procurement',
       'Grant writing',
-      'Public policy',
-      'Public governance',
+      'Public policy and governance',
       'Copywriting',
       'Marketing',
     ],
-    intro:
-      'These documents help readers make informed decisions. I write in plain language, support each claim, and state what is still uncertain.',
     evidence: [
       {
-        heading: 'Helping readers evaluate a solution',
-        text: 'This document gives enterprise architects the benefits, use cases, and requirements of an integration before any detail about building it.',
-        link: { href: OMS, label: 'Read the integration overview' },
+        heading: 'Solution overview',
+        text: 'I wrote an integration overview for enterprise architects that covers benefits, use cases, architecture, and deployment.',
+        link: { href: OMS, label: 'Cove Commerce accelerator for Meridian OMS' },
       },
       {
-        heading: 'Writing for the public',
-        text: 'This short post explains a specialized internal tool, and the choices behind it, to readers outside the company.',
-        link: { href: POST, label: 'Read the post' },
+        heading: 'Standards for AI use',
+        text: 'I set the operating rules for Doc Health: findings require evidence, incomplete reviews are disclosed, and people make the final decision.',
+        link: CASE_STUDY,
       },
       {
-        heading: 'Responsible use of AI',
-        text: 'I designed Doc Health to show its evidence, report when a check did not finish, and leave every decision to a person.',
-        link: { href: DOC_HEALTH, label: 'Read the Doc Health case study' },
-      },
-      {
-        heading: 'Education',
-        text: 'I have a B.A. in English Studies in Literature from Northern Illinois University.',
+        heading: 'External communication',
+        text: 'I wrote a short public summary of an internal tool for readers outside the company.',
+        link: { href: POST, label: 'Doc Health: social media post' },
       },
     ],
-    background:
-      'My professional writing so far has been in technology, for developers, architects, and business users.',
   },
 ];

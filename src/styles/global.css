@@ -2,7 +2,7 @@
    Design tokens
    Black on white, one signal color, one typeface. Heros Web is a subset of
    TeX Gyre Heros, a free Helvetica, in two weights. The signal color marks
-   headings in the structure strips and the most urgent status.
+   headings in the document drawings and the most urgent status.
 --------------------------------------------------------------------------- */
 
 @font-face {
@@ -40,12 +40,15 @@
   --wash: #f3f3f3;
   --signal: #ff4d1a; /* graphics only: 3.3:1 on paper */
 
-  /* Layout: a margin rail for labels, a body column for content. */
-  --page: 1240px;
+  /* Layout: twelve columns of 64 px with 32 px between them, so the main edges
+     fall on 96 px intervals. Labels take three columns and content takes
+     nine. Inside the nine, percentages below land on the same intervals. */
+  --page: 1216px;
   --gutter: clamp(16px, 4vw, 48px);
-  --rail: 220px;
-  --col-gap: clamp(32px, 5vw, 72px);
-  --measure: 34em;
+  --col-gap: clamp(20px, 2.7vw, 32px);
+  --rail: calc(25% - 0.75 * var(--col-gap));
+  --body-4: calc(400% / 9 - 5 / 9 * var(--col-gap));
+  --measure: 544px; /* six columns, about 65 characters */
 
   color-scheme: light;
 }
@@ -232,7 +235,7 @@ a:hover {
 
 .block {
   border-top: 3px solid var(--rule);
-  padding: 18px 0 clamp(56px, 7vw, 92px);
+  padding: 16px 0 clamp(56px, 7.5vw, 96px);
 }
 
 .block-label {
@@ -290,7 +293,7 @@ a:hover {
 .intro-text {
   font-size: clamp(18px, 1.6vw, 21px);
   line-height: 1.55;
-  max-width: 34em;
+  max-width: 640px; /* seven columns */
 }
 
 /* ---------------------------------------------------------------------------
@@ -300,16 +303,16 @@ a:hover {
 .samples {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
 .samples thead th {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   text-align: left;
   color: var(--ink-2);
-  padding: 0 16px 10px 0;
+  padding: 0 var(--col-gap) 10px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -318,7 +321,7 @@ a:hover {
   text-align: left;
   vertical-align: top;
   font-weight: 400;
-  padding: 20px 20px 22px 0;
+  padding: 20px var(--col-gap) 22px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -329,8 +332,19 @@ a:hover {
   padding-right: 0;
 }
 
-.sample-doc {
-  width: 50%;
+/* Four, two, two, and one of the nine content columns. Table cells ignore
+   calc() with mixed units, so these are the same widths as percentages. */
+.samples {
+  table-layout: fixed;
+}
+
+.samples thead th:nth-child(1) {
+  width: 46.15%;
+}
+
+.samples thead th:nth-child(2),
+.samples thead th:nth-child(3) {
+  width: 23.08%;
 }
 
 .sample-title {
@@ -348,7 +362,7 @@ a:hover {
 
 .sample-formats {
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--ink-3);
 }
 
@@ -403,7 +417,7 @@ a:hover {
 .about-photo {
   display: block;
   width: 100%;
-  max-width: 206px;
+  max-width: 160px; /* two columns */
   height: auto;
   margin-top: 20px;
   filter: grayscale(1) contrast(1.05);
@@ -446,8 +460,8 @@ a:hover {
 
 .contact div {
   display: grid;
-  grid-template-columns: 6em minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 32px;
   align-items: baseline;
   padding: 12px 0;
   border-bottom: 1px solid var(--hairline);
@@ -455,7 +469,7 @@ a:hover {
 
 .contact dt {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .contact dd {
@@ -495,11 +509,11 @@ a:hover {
 
 .footer-inner {
   border-top: 3px solid var(--rule);
-  padding: 18px 0 56px;
+  padding: 16px 0 56px;
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
   gap: 12px var(--col-gap);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -541,18 +555,18 @@ a:hover {
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.55;
   color: var(--ink-2);
-  max-width: 36em;
+  max-width: 640px; /* seven columns */
   margin-bottom: 32px;
 }
 
 .doc-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px 32px;
-  max-width: 48em;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+  gap: 16px var(--col-gap);
+  max-width: 736px; /* eight columns: four facts of two */
   padding-top: 16px;
   border-top: 1px solid var(--hairline);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
@@ -641,7 +655,7 @@ a:hover {
 }
 
 .pager-dir {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--ink-3);
 }
 
@@ -869,75 +883,36 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Structure strips: documents drawn from their own headings, text, lists,
-   tables, and code (src/structure.ts).
+   Document structure: documents drawn from their own headings, text, lists,
+   tables, and code on one square module (src/structure.ts). At full size a
+   module is 4 px, so two columns of the drawing match one column of the page.
 --------------------------------------------------------------------------- */
 
-.strip,
-.strip-doc {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  height: var(--strip, 28px);
-}
-
-.strip {
-  overflow: hidden;
-}
-
-.strip-doc {
-  flex: none;
-}
-
-.strip i {
-  flex: none;
+.structure svg {
   display: block;
-  /* Keep the pattern when printing. */
+  width: calc(var(--w) * 4px);
+  max-width: 100%;
+  height: auto;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
-.strip .heading {
-  width: 5px;
-  background: var(--signal);
+.signal {
+  fill: var(--signal);
 }
 
-.strip .text {
-  background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 4px);
-}
-
-.strip .list {
-  background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 8px);
-}
-
-.strip .table {
-  background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 8px);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.strip .code {
-  background: var(--ink);
-}
-
-/* The home page strip runs off both edges of the window. */
-.strip-band {
-  --strip: clamp(72px, 10vw, 136px);
-}
-
-.strip-band .strip-doc + .strip-doc {
-  margin-left: 14px;
-}
-
-.strip-note {
+.structure-note {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 40px;
-  padding: 14px 0 clamp(44px, 6vw, 80px);
-  font-size: 14.5px;
+  padding: 16px 0 clamp(48px, 6vw, 80px);
+  font-size: 15px;
   color: var(--ink-2);
+}
+
+.structure-doc {
+  margin-bottom: clamp(40px, 5vw, 56px);
 }
 
 .key {
@@ -945,41 +920,19 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
+  color: var(--ink-2);
 }
 
 .key li {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
-.key .strip {
-  --strip: 16px;
-}
-
-.key .strip i:not(.heading) {
-  width: 18px;
-}
-
-.doc-strip .strip-doc {
-  flex: 1;
-  min-width: 0;
-  gap: clamp(1px, 0.15vw, 2px);
-}
-
-/* One document fills the width, so its blocks share the space by length. */
-.doc-strip i:not(.heading) {
-  flex: var(--words) 1 0;
-  min-width: 1px;
-}
-
-.doc-strip .heading {
-  width: clamp(2px, 0.35vw, 5px);
-}
-
-.doc-strip {
-  --strip: clamp(32px, 4vw, 52px);
-  margin-bottom: clamp(36px, 5vw, 56px);
+.key svg {
+  width: auto;
+  height: 16px;
+  color: var(--ink);
 }
 
 /* ---------------------------------------------------------------------------
@@ -992,8 +945,8 @@ a:hover {
 
 .areas li {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 4px 32px;
+  grid-template-columns: var(--body-4) minmax(0, 1fr);
+  gap: 4px var(--col-gap);
   padding: 16px 0 18px;
   border-top: 1px solid var(--hairline);
 }
@@ -1064,7 +1017,7 @@ a:hover {
 
 .dh-app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: calc(var(--body-4) + var(--col-gap) / 2) minmax(0, 1fr);
   border: 3px solid var(--rule);
 }
 
@@ -1118,7 +1071,7 @@ a:hover {
 }
 
 .dh-status {
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 /* Status marks: filled, half-filled, outlined, and crossed. The word is
@@ -1184,13 +1137,29 @@ a:hover {
 
 .dh-caption {
   margin-top: 10px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
 /* ---------------------------------------------------------------------------
    Responsive
 --------------------------------------------------------------------------- */
+
+/* The narrowest columns can't hold their text on small tablets. */
+@media (max-width: 1040px) {
+  .dh-app {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .samples thead th:nth-child(1) {
+    width: 43%;
+  }
+
+  .samples thead th:nth-child(2),
+  .samples thead th:nth-child(3) {
+    width: 22%;
+  }
+}
 
 @media (max-width: 860px) {
   .areas li,
@@ -1204,7 +1173,7 @@ a:hover {
   }
 
   .about-photo {
-    max-width: 160px;
+    margin-top: 16px;
   }
 
   .block-label,
@@ -1250,7 +1219,7 @@ a:hover {
   .sample-meta-inline {
     display: block;
     margin-top: 8px;
-    font-size: 14.5px;
+    font-size: 15px;
     color: var(--ink-3);
   }
 

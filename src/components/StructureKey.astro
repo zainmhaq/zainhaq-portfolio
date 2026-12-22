@@ -1,20 +1,31 @@
 ---
-const KINDS = [
-  ['heading', 'Heading'],
-  ['text', 'Text'],
-  ['list', 'List or steps'],
-  ['table', 'Table'],
-  ['code', 'Code'],
+// The five forms, drawn by the same rules as the documents.
+import { type Block, draw } from '../structure';
+
+const KINDS: [string, Block, number][] = [
+  ['Heading', { kind: 'heading', level: 2 }, 2],
+  ['Text', { kind: 'text', words: 36 }, 4],
+  ['List', { kind: 'list', words: 8 }, 1],
+  ['Table', { kind: 'table', columns: 3, lines: 4 }, 4],
+  ['Code', { kind: 'code', widths: [10, 8, 10, 6] }, 4],
 ];
 ---
 
 <ul class="key" aria-label="Key">
   {
-    KINDS.map(([kind, name]) => (
+    KINDS.map(([name, block, rows]) => (
       <li>
-        <span class="strip" aria-hidden="true">
-          <i class={kind} />
-        </span>
+        <svg aria-hidden="true" viewBox={`0 0 ${block.kind === 'heading' ? 5 : 10} 4`}>
+          <path
+            class={block.kind === 'heading' ? 'signal' : undefined}
+            fill="currentColor"
+            d={
+              block.kind === 'list'
+                ? draw({ block, y: 0, rows, from: 0 }, 0) + draw({ block, y: 2, rows, from: 0 }, 0)
+                : draw({ block, y: block.kind === 'heading' ? 1 : 0, rows, from: 0 }, 0)
+            }
+          />
+        </svg>
         {name}
       </li>
     ))

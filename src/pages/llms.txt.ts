@@ -37,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Optional',
     '',
     `- [Full portfolio content](${base}/llms-full.txt): everything above in one file`,
-    `- [Home page](${base}/): work, experience, and contact details`,
+    `- [Home page](${base}/): work, areas of work, and contact details`,
     `- [Resume](${base}${CONTACT.resume}): one-page PDF`,
     `- [LinkedIn](${CONTACT.linkedin}): professional profile`,
     `- [GitHub](${CONTACT.github}): code, including this site's source`,

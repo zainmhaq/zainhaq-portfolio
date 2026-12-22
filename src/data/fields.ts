@@ -20,7 +20,7 @@ export interface Field {
   evidence: Evidence[];
 }
 
-/** Shown on every area page, so that readers know where the experience was gained. */
+/** Shown on every area page. Name industries, not employers. */
 export const INDUSTRIES = 'Enterprise software, machine learning, online retail, and supply chain';
 
 const CASE_STUDY = { href: '/work/doc-health/', label: 'Doc Health case study' };
@@ -48,11 +48,11 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'Platform migration',
-        text: 'I led the migration of H2O.ai’s documentation platform to Docusaurus and integrated publishing with the build pipeline.',
+        text: 'I led the migration of a company’s documentation platform and integrated publishing with the build pipeline.',
       },
       {
         heading: 'Prioritization',
-        text: 'I analyzed user feedback at H2O.ai to identify documentation gaps and prioritize updates. At Amazon, I collect and distribute developer feedback that informs documentation strategy.',
+        text: 'I analyze user and developer feedback to identify documentation gaps and prioritize updates.',
       },
       {
         heading: 'Machine-readable content',
@@ -74,7 +74,7 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'UX text evaluation',
-        text: 'I tested in-product text at H2O.ai for clarity and usability, and identified improvements through hands-on use of the application.',
+        text: 'I have tested in-product text for clarity and usability, and identified improvements through hands-on use of the application.',
       },
       {
         heading: 'Task-based instruction',
@@ -83,7 +83,7 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'Mentoring',
-        text: 'I mentored junior writers at H2O.ai on writing style, tools, and workflows.',
+        text: 'I have mentored junior writers on writing style, tools, and workflows.',
       },
     ],
   },
@@ -100,15 +100,15 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'Migration leadership',
-        text: 'I led the migration of H2O.ai’s documentation platform to Docusaurus.',
+        text: 'I led the migration of a company’s documentation platform to a new publishing system.',
       },
       {
         heading: 'Team coordination',
-        text: 'I led weekly stand-up meetings with the H2O.ai documentation team to set priorities, resolve roadblocks, and align with product timelines.',
+        text: 'I led weekly meetings with a documentation team to set priorities, resolve roadblocks, and align with product timelines.',
       },
       {
         heading: 'Launch support',
-        text: 'I work with product managers, engineers, and solutions architects at Amazon on documentation for the launch of Amazon Supply Chain Services.',
+        text: 'I work with product managers, engineers, and solutions architects to prepare documentation for launch.',
       },
     ],
   },
@@ -131,7 +131,7 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'Review and approval',
-        text: 'I review and approve technical content at Amazon for accuracy, clarity, and alignment with company standards.',
+        text: 'I review and approve technical content for accuracy, clarity, and alignment with company standards.',
       },
       {
         heading: 'Traceable records',
@@ -140,7 +140,7 @@ export const FIELDS: Field[] = [
       },
       {
         heading: 'Partner validation',
-        text: 'I built a pipeline that converted documentation to PDF for the Dell AI Factory validation of H2O AI Cloud.',
+        text: 'I built a pipeline that converted documentation to PDF for a partner’s validation of a cloud platform.',
       },
     ],
   },

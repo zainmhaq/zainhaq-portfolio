@@ -270,10 +270,6 @@ a:hover {
   max-width: 640px; /* seven columns */
 }
 
-.intro-text p + p {
-  margin-top: 0.75em;
-}
-
 /* Two columns wide and 4:5, with the eyes on the upper third. */
 .portrait {
   display: block;
@@ -762,11 +758,6 @@ a:hover {
 
 .job p {
   max-width: var(--measure);
-}
-
-.job .dates {
-  margin-bottom: 8px;
-  color: var(--ink-2);
 }
 
 /* ---------------------------------------------------------------------------

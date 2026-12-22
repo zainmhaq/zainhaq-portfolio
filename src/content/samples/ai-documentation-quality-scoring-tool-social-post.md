@@ -9,7 +9,7 @@ pdf: ai-documentation-quality-scoring-tool-social-post.pdf
 order: 4
 ---
 
-At Amazon, I built Doc Health, an application that reviews a documentation library and lists the guides that need work, with the most urgent first.
+I built Doc Health, an application that reviews a documentation library and lists the guides that need work, with the most urgent first.
 
 Each finding quotes the sentence it refers to. If the quotation is not in the guide, the finding is rejected. A second AI call then checks what remains, and can revise or reject it.
 

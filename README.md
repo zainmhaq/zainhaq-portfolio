@@ -16,8 +16,6 @@ Writing samples are Markdown files rendered as native HTML pages (docs-as-code),
    audience: Developers
    purpose: What the document does, shown as the page lede.
    note: Disclosure note (e.g., fictional product names).
-   highlights:
-     - What a reviewer should look for in this sample
    pdf: your-filename.pdf          # must exist in public/samples/
    order: 1                        # sort position
    ---
@@ -32,7 +30,7 @@ Each sample automatically gets: an HTML page at `/work/<filename>/`, a raw Markd
 
 ## Update the Doc Health case study
 
-Edit `src/content/projects/doc-health.md`. The page, its Markdown copy, and the `llms.txt` entries update from that file. The illustration is `src/components/DocHealthFigure.astro` and uses made-up guides.
+Edit `src/content/projects/doc-health.md`. The page, its Markdown copy, and the `llms.txt` entries update from that file.
 
 This repository is public. Don't add internal system names, results, or real guide content to it.
 
@@ -76,8 +74,7 @@ src/pages/index.astro  <- home page
 src/pages/work/        <- sample and case study pages + raw Markdown routes
 src/pages/fields/      <- area page template
 src/pages/llms.txt.ts  <- llms.txt for AI agents
-src/components/        <- nav, footer, document drawings, Doc Health illustration
-src/structure.ts       <- reads a document's blocks and sets them in columns for the drawings
+src/components/        <- nav, footer, home page bars
 src/fonts/             <- web fonts and their license
 src/styles/global.css  <- design system (light/dark themes)
 scripts/               <- favicon and link-preview image generators (Python, dev only)
@@ -86,15 +83,14 @@ public/samples/        <- PDF versions of samples
 
 ## Design notes
 
-The design follows the International Typographic Style: a fixed grid, asymmetric layout, one sans serif, and content before decoration. One element, the document drawing, takes its cue from The Designers Republic.
+The design follows the International Typographic Style: a fixed grid, asymmetric layout, one sans serif, and content before decoration. The five bars on the home page take their cue from The Designers Republic.
 
 - Type: one family in two weights. Heros Web is a Latin subset of TeX Gyre Heros, the GUST e-foundry's free counterpart to Helvetica (GUST Font License, in `src/fonts/`). `scripts/fonts/build.py` makes the subset. Atkinson Hyperlegible Mono sets code, because it separates similar characters such as `0` and `O`.
-- Color: black on white, and one signal color (`#ff4d1a`). The signal color appears only in graphics, never as text, because it doesn't have enough contrast for small text. The dark theme follows the system setting and can be toggled.
-- Layout: twelve columns of 64 px with 32 px between them, so at full width the main edges fall on 96 px intervals. Labels take three columns and content takes nine. Inside the content, tables, lists, facts, and the Doc Health illustration break on the same columns. Running text is six columns wide, about 65 characters. The proportions are whole numbers of columns; don't add golden-ratio sizes, because research finds no consistent preference for them.
-- Document drawings: each one is set at build time from a document's own headings, text, lists, tables, and code, on one square module with only right angles and 45 degree cuts. Text is a solid block, a list is a bullet and a bar, a table is its columns, code is hatched line by line, and a heading is a pointed tag. A module is 4 px at full size, so two columns of the drawing match one column of the page. Every shape must come from the text. Don't use the forms as decoration elsewhere.
-- Status marks in the Doc Health illustration are filled, half-filled, crossed, or outlined. The word always appears beside the mark.
+- Color: black on white, with no accent color. The only color is in the portrait. The dark theme is light gray on charcoal; it follows the system setting and can be toggled.
+- Layout: twelve columns of 64 px with 32 px between them, so at full width the main edges fall on 96 px intervals. Labels take three columns and content takes nine. Inside the content, lists and facts break on the same columns. Running text is six columns wide, about 65 characters. The proportions are whole numbers of columns; don't add golden-ratio sizes, because research finds no consistent preference for them.
+- Bars: one for each document on the home page, in the order listed, with length in proportion to word count. The ends are cut at 45 degrees. Don't repeat them elsewhere as decoration.
 - Copy: dry and factual. State what was done, for whom, and with what result. Avoid slogans, rhetorical questions, and commentary on job titles. Every claim must trace to the resume, a sample, or Doc Health.
-- Avoid rounded cards, gradients, icon rows, small uppercase labels, numbered sections, and scroll animations.
+- Avoid the current defaults of generated pages: accent colors on cream or near-black, rules between every row, rounded cards, gradients, icon rows, small uppercase labels, numbered sections, middle dots in titles, arrows in links, invented product screenshots, captions that explain the design, and scroll animations.
 - Code blocks use the `github-light-high-contrast` and `github-dark-default` Shiki themes. Wide tables are wrapped in a focusable region (a small rehype plugin in `astro.config.mjs`) so they can be scrolled with a keyboard.
 - The favicon is "zh" in Atkinson Hyperlegible Next, fitted to a 16 px grid.
 - `src/pages/404.astro` is the page GitHub Pages shows for any address that doesn't exist.

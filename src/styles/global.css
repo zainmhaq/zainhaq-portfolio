@@ -1,8 +1,7 @@
 /* ---------------------------------------------------------------------------
    Design tokens
-   Black on white, one signal color, one typeface. Heros Web is a subset of
-   TeX Gyre Heros, a free Helvetica, in two weights. The signal color marks
-   headings in the document drawings and the most urgent status.
+   Black on white and one typeface. Heros Web is a subset of TeX Gyre Heros,
+   a free Helvetica, in two weights. The only color is in the portrait.
 --------------------------------------------------------------------------- */
 
 @font-face {
@@ -32,13 +31,12 @@
   --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --paper: #ffffff;
-  --ink: #111111;
+  --ink: #000000;
   --ink-2: #444444; /* 9.7:1 on paper */
   --ink-3: #666666; /* 5.7:1 on paper */
-  --rule: #111111;
+  --rule: #000000;
   --hairline: #d4d4d4;
   --wash: #f3f3f3;
-  --signal: #ff4d1a; /* graphics only: 3.3:1 on paper */
 
   /* Layout: twelve columns of 64 px with 32 px between them, so the main edges
      fall on 96 px intervals. Labels take three columns and content takes
@@ -54,14 +52,13 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #111111;
-  --ink: #ededed;
+  --paper: #1c1c1c;
+  --ink: #f2f2f2;
   --ink-2: #bdbdbd;
-  --ink-3: #999999;
-  --rule: #ededed;
-  --hairline: #3a3a3a;
-  --wash: #1d1d1d;
-  --signal: #ff5a2b;
+  --ink-3: #a3a3a3;
+  --rule: #f2f2f2;
+  --hairline: #454545;
+  --wash: #282828;
 
   color-scheme: dark;
 }
@@ -244,15 +241,9 @@ a:hover {
   line-height: 1.35;
 }
 
-.block-body > p,
-.block-lede {
+.block-body > p {
   max-width: var(--measure);
   margin-bottom: 1em;
-}
-
-.block-lede {
-  color: var(--ink-2);
-  margin-bottom: 28px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -273,127 +264,37 @@ a:hover {
   margin-bottom: clamp(28px, 4vw, 52px);
 }
 
-/* Baseline alignment keeps the byline's first line level with the intro's,
-   whatever size the fluid intro text renders at. */
-.intro .block-grid {
-  align-items: baseline;
-}
-
-.intro-byline {
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.intro-role {
-  font-weight: 700;
-  color: var(--ink);
-}
-
 .intro-text {
   font-size: clamp(18px, 1.6vw, 21px);
   line-height: 1.55;
   max-width: 640px; /* seven columns */
 }
 
-/* ---------------------------------------------------------------------------
-   Writing samples: a content inventory, set as a table.
---------------------------------------------------------------------------- */
-
-.samples {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 16px;
-  line-height: 1.5;
+.intro-text p + p {
+  margin-top: 0.75em;
 }
 
-.samples thead th {
-  font-size: 15px;
-  font-weight: 700;
-  text-align: left;
-  color: var(--ink-2);
-  padding: 0 var(--col-gap) 10px 0;
-  border-bottom: 1px solid var(--hairline);
+/* Two columns wide and 4:5, with the eyes on the upper third. */
+.portrait {
+  display: block;
+  width: 160px;
+  height: auto;
 }
 
-.samples tbody th,
-.samples tbody td {
-  text-align: left;
-  vertical-align: top;
-  font-weight: 400;
-  padding: 20px var(--col-gap) 22px 0;
-  border-bottom: 1px solid var(--hairline);
+/* One bar for each document (src/components/Lengths.astro). */
+.lengths {
+  --bar: clamp(10px, 1.6vw, 20px);
+  display: grid;
+  gap: calc(var(--bar) * 0.4);
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
-.samples .sample-length {
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  padding-right: 0;
-}
-
-/* Four, two, two, and one of the nine content columns. Table cells ignore
-   calc() with mixed units, so these are the same widths as percentages. */
-.samples {
-  table-layout: fixed;
-}
-
-.samples thead th:nth-child(1) {
-  width: 46.15%;
-}
-
-.samples thead th:nth-child(2),
-.samples thead th:nth-child(3) {
-  width: 23.08%;
-}
-
-.sample-title {
-  display: inline-block;
-  text-wrap: balance;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.sample-summary {
-  margin-top: 6px;
-  color: var(--ink-2);
-}
-
-.sample-formats {
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--ink-3);
-}
-
-.sample-type,
-.sample-audience {
-  color: var(--ink-2);
-}
-
-.sample-meta-inline {
-  display: none;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------------------
-   Featured project
---------------------------------------------------------------------------- */
-
-.project-title {
-  font-size: clamp(22px, 2.2vw, 27px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  margin-bottom: 16px;
-}
-
-.project-copy {
-  max-width: var(--measure);
-  margin-bottom: 1em;
+.lengths span {
+  height: var(--bar);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--bar)) 100%, 0 100%);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
 
 .project-link {
@@ -402,48 +303,10 @@ a:hover {
 
 /* Standalone links get a little padding so they're at least 24 px tall. */
 .project-link a,
-.facts-more a,
 .doc-position a,
 .link-list a {
   display: inline-block;
   padding: 2px 0;
-}
-
-/* ---------------------------------------------------------------------------
-   About
---------------------------------------------------------------------------- */
-
-/* Head-and-shoulders portrait, 4:5, cropped with the eyes on the upper third. */
-.about-photo {
-  display: block;
-  width: 100%;
-  max-width: 160px; /* two columns */
-  height: auto;
-  margin-top: 20px;
-  filter: grayscale(1) contrast(1.05);
-}
-
-.facts {
-  margin-top: 20px;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.facts div + div {
-  margin-top: 14px;
-}
-
-.facts dt {
-  font-weight: 700;
-}
-
-.facts dd {
-  color: var(--ink-2);
-}
-
-.facts-more {
-  margin-top: 20px;
-  font-size: 15px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -463,8 +326,7 @@ a:hover {
   grid-template-columns: 64px minmax(0, 1fr);
   gap: 32px;
   align-items: baseline;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 6px 0;
 }
 
 .contact dt {
@@ -518,10 +380,6 @@ a:hover {
   color: var(--ink-3);
 }
 
-.footer-colophon {
-  max-width: 44em;
-}
-
 /* ---------------------------------------------------------------------------
    Writing sample pages
 --------------------------------------------------------------------------- */
@@ -564,8 +422,6 @@ a:hover {
   grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
   gap: 16px var(--col-gap);
   max-width: 736px; /* eight columns: four facts of two */
-  padding-top: 16px;
-  border-top: 1px solid var(--hairline);
   font-size: 16px;
   line-height: 1.45;
 }
@@ -578,41 +434,21 @@ a:hover {
   color: var(--ink-2);
 }
 
-.reviewer-notes .block-body p,
-.reviewer-notes li {
+.doc-note {
+  max-width: 640px;
+  margin-top: 32px;
+  font-size: 16px;
   color: var(--ink-2);
-}
-
-.reviewer-notes h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 20px 0 8px;
-}
-
-.reviewer-notes ul {
-  max-width: var(--measure);
-  padding-left: 1.2em;
-}
-
-.reviewer-notes li + li {
-  margin-top: 6px;
-}
-
-.reviewer-notes li::marker {
-  color: var(--ink-3);
 }
 
 .toc ul {
   list-style: none;
-  margin-top: 12px;
-  border-left: 1px solid var(--hairline);
+  margin-top: 8px;
 }
 
 .toc a {
   display: block;
-  margin-left: -1px;
-  padding: 5px 0 5px 12px;
-  border-left: 2px solid transparent;
+  padding: 5px 0;
   font-size: 15px;
   line-height: 1.4;
   color: var(--ink-2);
@@ -621,7 +457,7 @@ a:hover {
 
 .toc a:hover {
   color: var(--ink);
-  border-left-color: var(--ink);
+  text-decoration: underline;
 }
 
 @media (min-width: 861px) {
@@ -700,14 +536,7 @@ a:hover {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  border-top: 1px solid var(--hairline);
-  padding-top: 24px;
-  margin: 48px 0 14px;
-}
-
-.prose > h2:first-child {
-  border-top: 0;
-  padding-top: 0;
+  margin: 56px 0 14px;
 }
 
 .prose h3 {
@@ -765,7 +594,7 @@ a:hover {
 
 /* Blockquotes carry the samples' Important and Note admonitions. */
 .prose blockquote {
-  border-left: 3px solid var(--signal);
+  border-left: 3px solid var(--ink);
   background: var(--wash);
   padding: 12px 16px;
   margin: 0 0 1em;
@@ -883,106 +712,43 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Document structure: documents drawn from their own headings, text, lists,
-   tables, and code on one square module (src/structure.ts). At full size a
-   module is 4 px, so two columns of the drawing match one column of the page.
+   Rows: a linked title and a description (work and areas on the home page)
 --------------------------------------------------------------------------- */
 
-.structure svg {
-  display: block;
-  width: calc(var(--w) * 4px);
-  max-width: 100%;
-  height: auto;
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
-}
-
-.signal {
-  fill: var(--signal);
-}
-
-.structure-note {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 40px;
-  padding: 16px 0 clamp(48px, 6vw, 80px);
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-.structure-doc {
-  margin-bottom: clamp(40px, 5vw, 56px);
-}
-
-.key {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  color: var(--ink-2);
-}
-
-.key li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.key svg {
-  width: auto;
-  height: 16px;
-  color: var(--ink);
-}
-
-/* ---------------------------------------------------------------------------
-   Areas of work
---------------------------------------------------------------------------- */
-
-.areas {
+.rows {
   list-style: none;
 }
 
-.areas li {
+.rows li {
   display: grid;
   grid-template-columns: var(--body-4) minmax(0, 1fr);
   gap: 4px var(--col-gap);
-  padding: 16px 0 18px;
-  border-top: 1px solid var(--hairline);
 }
 
-.areas li:first-child {
-  border-top: 0;
-  padding-top: 2px;
+.rows li + li {
+  margin-top: 32px;
 }
 
-.areas a {
+.rows li > a {
+  justify-self: start;
   font-size: 19px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-.areas p {
-  color: var(--ink-2);
+.rows .row-meta,
+.rows-note {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+
+.block-body > .rows-note {
+  margin: 40px 0 0;
 }
 
 .role-list {
   list-style: none;
-}
-
-.entry + .entry {
-  margin-top: clamp(40px, 5vw, 64px);
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline);
-}
-
-.plain-list {
-  max-width: var(--measure);
-  padding-left: 1.1em;
-}
-
-.plain-list li + li {
-  margin-top: 6px;
 }
 
 .job + .job {
@@ -1004,165 +770,11 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------------------
-   Doc Health illustration
---------------------------------------------------------------------------- */
-
-.dh {
-  margin: 28px 0;
-}
-
-.dh:first-child {
-  margin-top: 6px;
-}
-
-.dh-app {
-  display: grid;
-  grid-template-columns: calc(var(--body-4) + var(--col-gap) / 2) minmax(0, 1fr);
-  border: 3px solid var(--rule);
-}
-
-.dh-list {
-  border-right: 1px solid var(--rule);
-}
-
-.dh-summary {
-  padding: 14px 18px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-.dh-row {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  gap: 1px 10px;
-  align-items: center;
-  width: 100%;
-  padding: 11px 18px;
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.35;
-  text-align: left;
-  color: inherit;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--hairline);
-  cursor: pointer;
-}
-
-.dh-row:hover {
-  background: var(--wash);
-}
-
-.dh-row:focus-visible {
-  outline-offset: -4px;
-}
-
-.dh-row[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.dh-row[aria-pressed='true']:focus-visible {
-  outline-color: var(--paper);
-}
-
-.dh-name {
-  font-weight: 700;
-}
-
-.dh-status {
-  font-size: 15px;
-}
-
-/* Status marks: filled, half-filled, outlined, and crossed. The word is
-   always beside the mark. */
-.mark-box {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentcolor;
-}
-
-.mark-box.risk {
-  border-color: var(--signal);
-  background: var(--signal);
-}
-
-.mark-box.attention {
-  background: linear-gradient(0deg, currentcolor 50%, transparent 50%);
-}
-
-.mark-box.unknown {
-  background: linear-gradient(135deg, transparent 44%, currentcolor 44% 56%, transparent 56%);
-}
-
-.dh-detail {
-  padding: 16px 20px 20px;
-}
-
-.dh-title {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.dh-severity {
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-.dh-quote {
-  margin-top: 16px;
-  padding-left: 14px;
-  border-left: 5px solid var(--signal);
-  font-size: 19px;
-  line-height: 1.4;
-}
-
-.dh-detail dl {
-  margin-top: 16px;
-  font-size: 16px;
-}
-
-.dh-detail dt {
-  font-weight: 700;
-}
-
-.dh-detail dd {
-  color: var(--ink-2);
-}
-
-.dh-detail dd + dt {
-  margin-top: 10px;
-}
-
-.dh-caption {
-  margin-top: 10px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-/* ---------------------------------------------------------------------------
    Responsive
 --------------------------------------------------------------------------- */
 
-/* The narrowest columns can't hold their text on small tablets. */
-@media (max-width: 1040px) {
-  .dh-app {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .samples thead th:nth-child(1) {
-    width: 43%;
-  }
-
-  .samples thead th:nth-child(2),
-  .samples thead th:nth-child(3) {
-    width: 22%;
-  }
-}
-
 @media (max-width: 860px) {
-  .areas li,
+  .rows li,
   .block-grid,
   .footer-inner {
     grid-template-columns: minmax(0, 1fr);
@@ -1172,12 +784,11 @@ a:hover {
     margin-bottom: 28px;
   }
 
-  .about-photo {
-    margin-top: 16px;
+  .portrait {
+    margin-bottom: 24px;
   }
 
   .block-label,
-  .intro-byline,
   .doc-position {
     margin-bottom: 16px;
   }
@@ -1191,55 +802,9 @@ a:hover {
   }
 }
 
-/* Below this width the sample table reads as a list. */
 @media (max-width: 720px) {
-  .samples,
-  .samples tbody,
-  .samples tr,
-  .samples tbody th {
-    display: block;
-  }
-
-  .samples thead,
-  .samples .sample-type,
-  .samples .sample-audience,
-  .samples .sample-length {
-    display: none;
-  }
-
-  .samples tbody th {
-    width: auto;
-    padding: 18px 0 20px;
-  }
-
-  .samples tbody tr:first-child th {
-    border-top: 1px solid var(--hairline);
-  }
-
-  .sample-meta-inline {
-    display: block;
-    margin-top: 8px;
-    font-size: 15px;
-    color: var(--ink-3);
-  }
-
-  .sample-formats {
-    margin-top: 4px;
-  }
-
   .pager-links {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .dh-app {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dh-list {
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
   }
 }
 

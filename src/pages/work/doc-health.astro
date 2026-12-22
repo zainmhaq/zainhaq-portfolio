@@ -3,9 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Structure from '../../components/Structure.astro';
 import Toc from '../../components/Toc.astro';
-import DocHealthFigure from '../../components/DocHealthFigure.astro';
 
 const project = await getEntry('projects', 'doc-health');
 if (!project) throw new Error('src/content/projects/doc-health.md is missing');
@@ -14,7 +12,7 @@ const { data } = project;
 ---
 
 <Layout
-  title={`${data.title} case study · Zain Haq`}
+  title={`${data.title} case study | Zain Haq`}
   description={data.summary}
   path="/work/doc-health/"
   ogType="article"
@@ -26,7 +24,7 @@ const { data } = project;
     <header class="doc-header block-grid">
       <div class="block-rail doc-position">
         <p>Case study</p>
-        <p><a href="/#projects">All projects</a></p>
+        <p><a href="/#work">All work</a></p>
       </div>
       <div class="block-body">
         <h1 class="doc-title">{data.title}</h1>
@@ -41,28 +39,9 @@ const { data } = project;
             ))
           }
         </dl>
+        <p class="doc-note">{data.note}</p>
       </div>
     </header>
-
-    <Structure
-      class="structure-doc"
-      bodies={[project.body]}
-      label="A drawing of this document's structure, showing its headings, text, lists, tables, and code."
-    />
-
-    <section class="block block-grid reviewer-notes" aria-labelledby="notes-label">
-      <h2 id="notes-label" class="block-label">Notes</h2>
-      <div class="block-body">
-        <p>{data.note}</p>
-      </div>
-    </section>
-
-    <section class="block block-grid" aria-labelledby="example-label">
-      <h2 id="example-label" class="block-label">Example</h2>
-      <div class="block-body">
-        <DocHealthFigure />
-      </div>
-    </section>
 
     <div class="block block-grid doc">
       <Toc headings={headings} />

@@ -1,25 +1,12 @@
 ---
 import { SOURCE_REPO } from '../site';
 
-const built = new Date();
-const year = built.getFullYear();
-const updated = built.toLocaleDateString('en-US', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'America/Los_Angeles',
-});
+const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="footer-inner">
-    <p class="footer-copy">
-      &copy; {year} Zain Haq<br />
-      Updated {updated}
-    </p>
-    <p class="footer-colophon">
-      Built with Astro; <a href={SOURCE_REPO}>source on GitHub</a>.
-      Machine-readable index: <a href="/llms.txt">llms.txt</a>. No cookies or trackers.
-    </p>
+    <p>&copy; {year} Zain Haq</p>
+    <p><a href={SOURCE_REPO}>Source code</a></p>
   </div>
 </footer>

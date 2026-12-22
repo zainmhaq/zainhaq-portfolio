@@ -3,7 +3,6 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Structure from '../../components/Structure.astro';
 import Toc from '../../components/Toc.astro';
 
 export async function getStaticPaths() {
@@ -24,7 +23,7 @@ const minutes = Math.max(1, Math.round(words / 220));
 ---
 
 <Layout
-  title={`${sample.data.title} · Zain Haq`}
+  title={`${sample.data.title} | Zain Haq`}
   description={sample.data.summary}
   path={`/work/${sample.id}/`}
   ogType="article"
@@ -36,7 +35,7 @@ const minutes = Math.max(1, Math.round(words / 220));
     <header class="doc-header block-grid">
       <div class="block-rail doc-position">
         <p>Writing sample {index + 1} of {all.length}</p>
-        <p><a href="/#samples">All writing samples</a></p>
+        <p><a href="/#work">All work</a></p>
       </div>
       <div class="block-body">
         <h1 class="doc-title">{sample.data.title}</h1>
@@ -62,25 +61,9 @@ const minutes = Math.max(1, Math.round(words / 220));
             </dd>
           </div>
         </dl>
+        <p class="doc-note">{sample.data.note}</p>
       </div>
     </header>
-
-    <Structure
-      class="structure-doc"
-      bodies={[sample.body]}
-      label="A drawing of this document's structure, showing its headings, text, lists, tables, and code."
-    />
-
-    <section class="block block-grid reviewer-notes" aria-labelledby="notes-label">
-      <h2 id="notes-label" class="block-label">Notes</h2>
-      <div class="block-body">
-        <p>{sample.data.note}</p>
-        <h3>What to look for</h3>
-        <ul>
-          {sample.data.highlights.map((h) => <li>{h}</li>)}
-        </ul>
-      </div>
-    </section>
 
     <div class="block block-grid doc">
       <Toc headings={headings} />

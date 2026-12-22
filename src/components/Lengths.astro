@@ -1,0 +1,18 @@
+---
+// One bar for each document on the home page, in the order they are listed.
+// Length is proportional to word count. The ends are cut at 45 degrees.
+interface Props {
+  words: number[];
+}
+
+const { words } = Astro.props;
+const longest = Math.max(...words);
+---
+
+<div
+  class="lengths"
+  role="img"
+  aria-label={`${words.length} bars showing the relative length of the documents listed on this page.`}
+>
+  {words.map((n) => <span style={`width:${((n / longest) * 100).toFixed(2)}%`} />)}
+</div>

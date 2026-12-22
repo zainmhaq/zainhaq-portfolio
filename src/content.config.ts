@@ -10,7 +10,6 @@ const samples = defineCollection({
     audience: z.string(),
     purpose: z.string(),
     note: z.string(),
-    highlights: z.array(z.string()),
     pdf: z.string(),
     order: z.number(),
   }),

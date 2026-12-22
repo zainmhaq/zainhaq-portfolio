@@ -11,12 +11,12 @@ facts:
     value: Claude
   - label: Status
     value: In development
-note: Developed at Amazon. This page describes the version now being completed. Internal systems and results are omitted, and the guides in the illustration are fictional.
+note: Developed at Amazon. This page describes the version now being completed. Internal systems and results are omitted, and the example is fictional.
 ---
 
 ## Background
 
-AI helps teams produce more documentation, which leaves more of it to review. A well-written guide can still contain a step that cannot be followed, sections that contradict each other, or terms that are never defined.
+AI helps teams produce more documentation, which leaves more of it to review. A guide can read well and still contain a step that cannot be followed or a term that is never defined.
 
 The first version of this tool was a VS Code extension that scored one draft at a time. It helped individual writers but did not show a team which published guides needed work. Doc Health extends the review to the full library.
 
@@ -25,6 +25,14 @@ The first version of this tool was a VS Code extension that scored one draft at 
 Doc Health presents one page per documentation library. Each guide has one of three statuses: **At risk**, **Needs attention**, or **Healthy**. The most urgent guides appear first, each with its most important finding.
 
 A guide's page lists its findings. Each finding includes the quoted text, an explanation, and a suggested correction. Writers can request a proposed edit and copy it. Doc Health does not modify source files.
+
+The following example shows a finding for a fictional guide.
+
+| Part | Text |
+|---|---|
+| Quotation | Approve the refund once the correct form is on file. |
+| Problem | The guide does not identify the form or its location. The step cannot be completed. |
+| Suggested correction | Name the form, link to it, and state who files it. |
 
 Writers can also record whether a finding was correct. The responses measure accuracy for each type of check, and the design disables checks that fall below the required accuracy.
 
@@ -48,7 +56,7 @@ Writers can also record whether a finding was correct. The responses measure acc
 
 ## Measures of success
 
-Three measures show whether Doc Health is accurate, consistent, and useful.
+The following measures apply to Doc Health.
 
 | Goal | Measure |
 |---|---|

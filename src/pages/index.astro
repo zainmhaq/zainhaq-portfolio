@@ -1,24 +1,31 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { getImage, Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import SampleRow from '../components/SampleRow.astro';
-import Structure from '../components/Structure.astro';
-import StructureKey from '../components/StructureKey.astro';
-import DocHealthFigure from '../components/DocHealthFigure.astro';
+import Lengths from '../components/Lengths.astro';
 import { CONTACT, DESCRIPTION, displayUrl, TAGLINE } from '../site';
 import { FIELDS } from '../data/fields';
 import portrait from '../assets/zain-haq.jpg';
 
 const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
-const docHealth = await getEntry('projects', 'doc-health');
+const [docHealth] = await getCollection('projects');
 
-const bodies = [...samples.map((s) => s.body), docHealth?.body];
+const countWords = (body = '') => body.trim().split(/\s+/).length;
+const minutes = (words: number) => Math.max(1, Math.round(words / 220));
 
-const readingMinutes = (body: string | undefined) =>
-  Math.max(1, Math.round((body ?? '').trim().split(/\s+/).length / 220));
+const work = [
+  { ...docHealth, docType: 'Case study', pdf: undefined },
+  ...samples.map((s) => ({ ...s, docType: s.data.docType, pdf: s.data.pdf })),
+].map((entry) => ({
+  href: `/work/${entry.id}/`,
+  title: entry.data.title,
+  summary: entry.data.summary,
+  docType: entry.docType,
+  pdf: entry.pdf,
+  words: countWords(entry.body),
+}));
 
 // A plain JPEG of the portrait for the structured data below.
 const portraitJpeg = await getImage({ src: portrait, width: 412, format: 'jpg' });
@@ -50,104 +57,70 @@ const profile = {
 };
 ---
 
-<Layout title={`Zain Haq · ${TAGLINE}`} description={DESCRIPTION} path="/">
+<Layout title={`Zain Haq | ${TAGLINE}`} description={DESCRIPTION} path="/">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(profile)} />
   <Nav />
 
   <main id="main">
     <header class="page intro">
       <h1 class="intro-title">Zain Haq</h1>
+      <Lengths words={work.map((w) => w.words)} />
       <div class="block-grid">
-        <p class="intro-byline">
-          <span class="intro-role">{TAGLINE}</span><br />
-          Seattle, WA
-        </p>
-        <p class="intro-text">
-          I plan, write, and maintain documentation, and I develop software that reviews it. My
-          work includes API and integration documentation, procedures, publishing platforms, and
-          content review. I have more than seven years of experience at Amazon and H2O.ai.
-        </p>
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          widths={[160, 320, 412]}
+          sizes="160px"
+          alt="Zain Haq"
+          loading="eager"
+          class="portrait"
+        />
+        <div class="intro-text">
+          <p>
+            I write documentation and build software that reviews it. I have more than seven years
+            of experience at Amazon and H2O.ai, where I have worked on API guides, integration
+            references, procedures, and publishing systems.
+          </p>
+          <p>I live in Seattle.</p>
+        </div>
       </div>
     </header>
 
     <div class="page">
-      <Structure
-        class="structure-home"
-        bodies={bodies}
-        rows={52}
-        label="A drawing of the documents on this site, showing the sequence and length of their headings, text, lists, tables, and code."
-      />
-      <div class="structure-note">
-        <p>The documents on this site, drawn from their own text, about ten words to a line.</p>
-        <StructureKey />
-      </div>
-
-      <section id="projects" class="block block-grid" aria-labelledby="projects-label">
-        <h2 id="projects-label" class="block-label">Projects</h2>
+      <section id="work" class="block block-grid" aria-labelledby="work-label">
+        <h2 id="work-label" class="block-label">Work</h2>
         <div class="block-body">
-          <div class="entry">
-            <h3 class="project-title">Doc Health</h3>
-            <p class="project-copy">
-              An application that reviews a documentation library with AI, ranks guides by urgency,
-              and supports each finding with a quotation from the text. A second AI call checks each
-              finding, and writers decide what to change.
-            </p>
-            <DocHealthFigure />
-            <p class="project-link"><a href="/work/doc-health/">Read the Doc Health case study</a></p>
-          </div>
-          <div class="entry">
-            <h3 class="project-title">Documentation platform migration, H2O.ai</h3>
-            <ul class="plain-list">
-              <li>Led the migration of the company’s documentation platform to Docusaurus.</li>
-              <li>Automated API documentation updates through Jenkins pipelines.</li>
-              <li>
-                Built a pipeline to produce PDF documentation for the Dell AI Factory validation of
-                H2O AI Cloud.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="samples" class="block block-grid" aria-labelledby="samples-label">
-        <h2 id="samples-label" class="block-label">Writing samples</h2>
-        <div class="block-body">
-          <p class="block-lede">
-            The first three samples are published documents, recreated with fictional product names.
+          <ul class="rows">
+            {
+              work.map((w) => (
+                <li>
+                  <a href={w.href}>{w.title}</a>
+                  <div>
+                    <p>{w.summary}</p>
+                    <p class="row-meta">
+                      {w.docType}, {minutes(w.words)}-minute read
+                      {w.pdf && (
+                        <>
+                          {' '}
+                          (<a href={`/samples/${w.pdf}`} aria-label={`${w.title}, PDF`}>PDF</a>)
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="rows-note">
+            The three Cove documents are published guides, recreated with fictional product names.
           </p>
-          <table class="samples">
-            <thead>
-              <tr>
-                <th scope="col">Document</th>
-                <th scope="col">Type</th>
-                <th scope="col">Audience</th>
-                <th scope="col" class="sample-length">Length</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                samples.map((sample) => (
-                  <SampleRow
-                    href={`/work/${sample.id}/`}
-                    mdHref={`/work/${sample.id}.md`}
-                    title={sample.data.title}
-                    docType={sample.data.docType}
-                    summary={sample.data.summary}
-                    audience={sample.data.audience}
-                    minutes={readingMinutes(sample.body)}
-                    pdf={sample.data.pdf}
-                  />
-                ))
-              }
-            </tbody>
-          </table>
         </div>
       </section>
 
       <section id="areas" class="block block-grid" aria-labelledby="areas-label">
         <h2 id="areas-label" class="block-label">Areas of work</h2>
         <div class="block-body">
-          <ul class="areas">
+          <ul class="rows">
             {
               FIELDS.map((f) => (
                 <li>
@@ -161,40 +134,32 @@ const profile = {
       </section>
 
       <section id="experience" class="block block-grid" aria-labelledby="experience-label">
-        <div class="block-rail">
-          <h2 id="experience-label" class="block-label">Experience</h2>
-          <Picture
-            src={portrait}
-            formats={['avif', 'webp']}
-            widths={[160, 320, 412]}
-            sizes="160px"
-            alt="Zain Haq"
-            loading="lazy"
-            class="about-photo"
-          />
-          <p class="facts-more"><a href={CONTACT.resume}>Resume (PDF)</a></p>
-        </div>
+        <h2 id="experience-label" class="block-label">Experience</h2>
         <div class="block-body">
           <div class="job">
             <h3>Amazon, Technical Writer</h3>
             <p class="dates">March 2025 to present</p>
             <p>
-              Documentation for Amazon Supply Chain Services and the Buy with Prime GraphQL APIs.
-              Content review and approval, developer feedback, and development of Doc Health.
+              I write documentation for Amazon Supply Chain Services and the Buy with Prime GraphQL
+              APIs, and I review and approve technical content. I also design and develop Doc
+              Health.
             </p>
           </div>
           <div class="job">
             <h3>H2O.ai, Senior Technical Writer</h3>
             <p class="dates">May 2023 to November 2024</p>
             <p>
-              Documentation platform migration, publishing automation, team coordination, and
-              mentoring. Deployment documentation for distributed machine learning platforms.
+              I led the migration of the company’s documentation platform to Docusaurus and
+              automated its API documentation updates. I built the pipeline that produced PDF
+              documentation for the Dell AI Factory validation of H2O AI Cloud. I also wrote
+              deployment documentation, led the documentation team’s weekly meetings, and mentored
+              junior writers.
             </p>
           </div>
           <div class="job">
             <h3>H2O.ai, Technical Writer</h3>
             <p class="dates">June 2019 to May 2023</p>
-            <p>Product and API documentation for the company’s predictive AI platform.</p>
+            <p>I wrote product and API documentation for the company’s predictive AI platform.</p>
           </div>
           <div class="job">
             <h3>Northern Illinois University</h3>

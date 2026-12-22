@@ -10,7 +10,7 @@ export const CONTACT = {
 /** Used in page metadata, structured data, and llms.txt. */
 export const TAGLINE = 'Documentation, content strategy, and knowledge systems';
 export const DESCRIPTION =
-  'Portfolio of Zain Haq: technical and operational documentation, content strategy, and software for content review. Based in Seattle, with experience at Amazon and H2O.ai.';
+  'Portfolio of Zain Haq: technical and operational documentation, content strategy, and software for content review.';
 
 export const SOURCE_REPO = 'https://github.com/zainmhaq/zainhaq-portfolio';
 

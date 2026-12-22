@@ -11,7 +11,7 @@ facts:
     value: Claude
   - label: Status
     value: In development
-note: Doc Health is an internal tool. This page describes the version now being completed. Internal systems and results are omitted, and the example is fictional.
+note: Developed at Amazon as an internal tool. This page describes the version now being completed. Internal systems and results are omitted, and the example is fictional.
 ---
 
 ## Background
